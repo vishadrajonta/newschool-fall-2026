@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vishad Raj Onta — Fall 2026 at The New School</title>
+  <meta name="description" content="Selected work from Vishad Raj Onta's first semester in the MA in Creative Publishing &amp; Critical Journalism at The New School, Fall 2026.">
+  <meta property="og:title" content="Vishad Raj Onta — Fall 2026 at The New School">
+  <meta property="og:description" content="Selected work from the MA in Creative Publishing &amp; Critical Journalism, Fall 2026.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://vishadrajonta.github.io/newschool-fall-2026/assets/impromptu.jpg">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23E82E21'/><text x='16' y='23' font-family='Georgia,serif' font-size='20' fill='white' text-anchor='middle'>V</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+
+  <header class="masthead">
+    <div class="wrap masthead__row">
+      <a class="masthead__name" href="#top">Vishad Raj Onta</a>
+      <nav class="masthead__nav" aria-label="Sections">
+        <a href="#courses">Courses</a>
+        <a href="#work">Work</a>
+        <a href="https://github.com/vishadrajonta" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <p class="kicker"><span class="kicker__mark" aria-hidden="true"></span>The New School · MA in Creative Publishing &amp; Critical Journalism</p>
+      <h1 class="hero__title">Fall 2026,<br><em>first semester.</em></h1>
+      <div class="hero__foot">
+        <p class="hero__lede">A semester of writing, design, and code in New York: opinion journalism, scanner-made images and a publishing machine, and web projects that talk to chess openings, bookmarks, and AI models.</p>
+        <dl class="hero__meta">
+          <div><dt>Courses</dt><dd>3</dd></div>
+          <div><dt>Selected work</dt><dd>7</dd></div>
+          <div><dt>Term</dt><dd>Fall 2026</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="courses wrap" id="courses" aria-labelledby="courses-title">
+      <h2 class="section-title" id="courses-title"><span>01</span> Courses</h2>
+      <ol class="course-list">
+        <li class="course">
+          <p class="course__code">GPUB 5001</p>
+          <h3 class="course__name">Creative Publishing &amp; Critical Journalism</h3>
+          <p class="course__note">The program's introductory core course. Pitches, opinion writing, and criticism.</p>
+        </li>
+        <li class="course">
+          <p class="course__code">GPUB 5002</p>
+          <h3 class="course__name">Design &amp; the Future of Publishing</h3>
+          <p class="course__note">The program's design studio: typography, scanning, and publishing experiments, from a Hello World GIF to three studio projects.</p>
+        </li>
+        <li class="course">
+          <p class="course__code">PSAM 5505</p>
+          <h3 class="course__name">Web Advanced: Javascript APIs</h3>
+          <p class="course__note">A Parsons elective in JavaScript: chatbots, forms, APIs, and a final project built on the xAI API.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="work wrap" id="work" aria-labelledby="work-title">
+      <div class="work__head">
+        <h2 class="section-title" id="work-title"><span>02</span> Selected work</h2>
+        <div class="filters" role="group" aria-label="Filter work by course">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="gpub5001" aria-pressed="false">GPUB 5001</button>
+          <button class="filter" type="button" data-filter="gpub5002" aria-pressed="false">GPUB 5002</button>
+          <button class="filter" type="button" data-filter="psam5505" aria-pressed="false">PSAM 5505</button>
+        </div>
+      </div>
+      <p class="visually-hidden" id="filter-status" aria-live="polite"></p>
+
+      <div class="grid" id="grid">
+
+        <article class="card card--feature" data-course="psam5505">
+          <a class="card__media" href="https://im-prompt-u-psi.vercel.app/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="assets/impromptu.jpg" width="1200" height="750" alt="Im-prompt-u: a dark page with a prompt box and Standard, Pro, and Rage Prompt tiers." loading="lazy">
+          </a>
+          <div class="card__body">
+            <p class="card__meta"><span>PSAM 5505 · Web Advanced</span><span>Final project</span></p>
+            <h3 class="card__title">Im-prompt-u</h3>
+            <p class="card__text">Paste a rough prompt and get a clearer one back. Grok, through the xAI API, asks questions first, then rewrites. <strong>Standard</strong> asks up to three quick questions. <strong>Pro</strong> runs an interview of up to ten and writes a full spec. <strong>Rage Prompt</strong> returns a long, structured spec with goals, requirements, limits, and checks. A Test button sends the old and new prompts to Grok side by side.</p>
+            <ul class="tags" aria-label="Tools and skills">
+              <li>HTML, CSS, JavaScript</li><li>xAI API</li><li>Node</li><li>Webpack, Babel, Sass</li><li>Gulp</li><li>Vercel</li>
+            </ul>
+            <p class="card__links">
+              <a href="https://im-prompt-u-psi.vercel.app/" target="_blank" rel="noopener">Live site <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/vishadrajonta/im-prompt-u" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
+            </p>
+            <p class="card__note">The live site asks for a passcode.</p>
+          </div>
+        </article>
+
+        <article class="card card--feature" data-course="gpub5002">
+          <a class="card__media" href="https://vishadrajonta.github.io/quotemachine/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="assets/quotemachine.jpg" width="1200" height="750" alt="quote un-quote: a black-and-white tool with a YouTube link field and caption styling controls." loading="lazy">
+          </a>
+          <div class="card__body">
+            <p class="card__meta"><span>GPUB 5002 · Design &amp; the Future of Publishing</span><span>P3 — Human Publishing Machine</span></p>
+            <h3 class="card__title">quote un-quote</h3>
+            <p class="card__text">Paste a YouTube link, grab a frame, add the quote. The transcript loads when it can, and clicking a line jumps the video there; with Auto-grab on, it also captures that frame and sets the spoken line as the caption. Captions can be styled (Box, Clean, or Caps), sized, and placed, then downloaded as a PNG or a zip. Built as a publishing machine that turns video and audio into picture and text.</p>
+            <ul class="tags" aria-label="Tools and skills">
+              <li>HTML, CSS, JavaScript</li><li>Canvas</li><li>YouTube IFrame API</li><li>Transcripts</li><li>Interface design</li>
+            </ul>
+            <p class="card__links">
+              <a href="https://vishadrajonta.github.io/quotemachine/" target="_blank" rel="noopener">Live site <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/vishadrajonta/quotemachine" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
+            </p>
+          </div>
+        </article>
+
+        <article class="card" data-course="psam5505">
+          <a class="card__media" href="https://vishadrajonta.github.io/morphy-v2/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="assets/morphy-v2.jpg" width="1200" height="750" alt="Morphy v2: a chess openings chat with suggestion chips and a wishlist panel." loading="lazy">
+          </a>
+          <div class="card__body">
+            <p class="card__meta"><span>PSAM 5505 · Web Advanced</span><span>Chess project</span></p>
+            <h3 class="card__title">Morphy v2</h3>
+            <p class="card__text">A form-driven chess openings chatbot. Ask about one of 106 openings, from the Sicilian to the London, and Morphy answers with a card of the moves, the main idea, and a Lichess link. It handles follow-ups and keeps a wishlist of openings to learn. Questions are validated inline, and suggestion chips follow each reply.</p>
+            <ul class="tags" aria-label="Tools and skills">
+              <li>JavaScript</li><li>Forms &amp; DOM events</li><li>Validation</li><li>Responsive UI</li>
+            </ul>
+            <p class="card__links">
+              <a href="https://vishadrajonta.github.io/morphy-v2/" target="_blank" rel="noopener">Live site <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/vishadrajonta/morphy-v2" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
+              <a href="https://vishadrajonta.github.io/morphy/" target="_blank" rel="noopener">First version <span aria-hidden="true">↗</span></a>
+            </p>
+          </div>
+        </article>
+
+        <article class="card" data-course="psam5505">
+          <a class="card__media" href="https://github.com/vishadrajonta/x-bookmarks" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <img src="assets/x-bookmarks.jpg" width="1200" height="750" alt="X Bookmarks: a dark interface with folders on the left and a bookmark search field." loading="lazy">
+          </a>
+          <div class="card__body">
+            <p class="card__meta"><span>PSAM 5505 · Web Advanced</span><span>Midterm</span></p>
+            <h3 class="card__title">X Bookmarks</h3>
+            <p class="card__text">Search and organize my own X bookmarks. A small Node server signs in with OAuth 2.0 and passes requests to the X API, since X blocks direct calls from the browser.</p>
+            <ul class="tags" aria-label="Tools and skills">
+              <li>JavaScript</li><li>Node</li><li>X API</li><li>OAuth 2.0</li>
+            </ul>
+            <p class="card__links">
+              <a href="https://github.com/vishadrajonta/x-bookmarks" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
+            </p>
+            <p class="card__note">Runs locally with a Node server.</p>
+          </div>
+        </article>
+
+        <article class="card" data-course="gpub5001">
+          <div class="card__media card__media--type" aria-hidden="true">
+            <p class="type-kicker">Opinion</p>
+            <p class="type-head">If you ain't cheating, you ain't trying</p>
+            <p class="type-deck">Manchester City's guilty verdict should put English football's spending rules on trial</p>
+          </div>
+          <div class="card__body">
+            <p class="card__meta"><span>GPUB 5001 · Creative Pub./Crit. Journalism</span><span>Opinion piece</span></p>
+            <h3 class="card__title">If You Ain't Cheating, You Ain't Tryin</h3>
+            <p class="card__text">An opinion piece on Manchester City's guilty verdict for breaking English football's financial rules, arguing that Financial Fair Play has done little to make the game fairer and should be scrapped.</p>
+            <ul class="tags" aria-label="Skills">
+              <li>Opinion writing</li><li>Argument</li><li>Sports &amp; business</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card" data-course="gpub5001">
+          <div class="card__media card__media--type card__media--type-alt" aria-hidden="true">
+            <p class="type-kicker">Final piece</p>
+            <p class="type-head">Is VAR … Perfect?</p>
+            <p class="type-deck">On video refereeing and an unusual Premier League season</p>
+          </div>
+          <div class="card__body">
+            <p class="card__meta"><span>GPUB 5001 · Creative Pub./Crit. Journalism</span><span>Final assignment</span></p>
+            <h3 class="card__title">Is VAR Perfect?</h3>
+            <p class="card__text">The final piece for the course, an argued look at VAR in the Premier League, set against a strange season in which one-time winners slide and the usual contenders stumble.</p>
+            <ul class="tags" aria-label="Skills">
+              <li>Reported argument</li><li>Detail &amp; data</li><li>Revision</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card card--feature" data-course="gpub5002">
+          <div class="card__media card__media--pair">
+            <img src="assets/scan-lid-on.jpg" width="900" height="1125" alt="Scan: a magenta toy car on a green scanner bed." loading="lazy">
+            <img src="assets/scan-object-plus.jpg" width="760" height="950" alt="Scan: a bright pink car silhouette over a dark, glitched city map." loading="lazy">
+          </div>
+          <div class="card__body">
+            <p class="card__meta"><span>GPUB 5002 · Design &amp; the Future of Publishing</span><span>Scan project</span></p>
+            <h3 class="card__title">Scanner studies</h3>
+            <p class="card__text">Two images made on a flatbed scanner in late September, part of the course's scan work: a toy car lit on the glass, and a car silhouette layered over a distorted city map.</p>
+            <ul class="tags" aria-label="Tools and skills">
+              <li>Scanography</li><li>Image editing</li><li>Composition</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card card--list" data-course="gpub5002">
+          <div class="card__body">
+            <p class="card__meta"><span>GPUB 5002 · Design &amp; the Future of Publishing</span><span>Studio work</span></p>
+            <h3 class="card__title">Assignments &amp; projects</h3>
+            <ul class="assign">
+              <li>Hello World GIF</li>
+              <li>Gestalt Explorations</li>
+              <li>Original Scanographies</li>
+              <li>P1 — Archive Screensaver</li>
+              <li>NYRA Type Activity</li>
+              <li>Type Voices in Figma</li>
+              <li>P2 — Haunted Interface</li>
+              <li>P3 — Human Publishing Machine</li>
+              <li>Reading journal</li>
+            </ul>
+            <p class="card__note">The image files for most of these live on my computer and can be added here.</p>
+          </div>
+        </article>
+
+        <article class="card card--list" data-course="psam5505">
+          <div class="card__body">
+            <p class="card__meta"><span>PSAM 5505 · Web Advanced</span><span>Classwork</span></p>
+            <h3 class="card__title">Exercises along the way</h3>
+            <ul class="assign">
+              <li>Class 1 — Create a Decision Tree</li>
+              <li>Class 2 — Simple JavaScript exercises</li>
+              <li>Class 3 — Creating flexible functions</li>
+              <li>Class 4 — Simple “AI” chatbot</li>
+              <li>Class 6 — Form-driven “AI” chatbot</li>
+              <li>Class 10 — Vertical bar chart</li>
+              <li>Midterm — X Bookmarks</li>
+              <li>Final — Im-prompt-u</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="also wrap" id="also" aria-labelledby="also-title">
+      <h2 class="section-title" id="also-title"><span>03</span> Also this fall</h2>
+      <article class="card card--feature card--also" data-course="other">
+        <a class="card__media" href="https://vishadrajonta.github.io/nyclip/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="assets/nyc-exe.jpg" width="1200" height="750" alt="NYC.exe: an early-2000s style games page with a skyline, subway-line navigation, and a list of games." loading="lazy">
+        </a>
+        <div class="card__body">
+          <p class="card__meta"><span>The New School · School project</span><span>November 2026</span></p>
+          <h3 class="card__title">NYC.exe</h3>
+          <p class="card__text">A first-draft games site about everyday life in New York City, styled like an early-2000s web page: subway-sign navigation, a skyline, short funny blurbs, a guestbook, and a fake dial-up intro on the first visit. Playable in the browser: Logo Builder, Midtown Drive, Everything Bagel, and Rooftop Run.</p>
+          <ul class="tags" aria-label="Tools and skills">
+            <li>HTML, CSS, JavaScript</li><li>Browser games</li><li>Web nostalgia</li>
+          </ul>
+          <p class="card__links">
+            <a href="https://vishadrajonta.github.io/nyclip/" target="_blank" rel="noopener">Live site <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/vishadrajonta/nyclip" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
+          </p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__row">
+      <p>Vishad Raj Onta · MA Creative Publishing &amp; Critical Journalism · The New School, New York</p>
+      <p><a href="https://github.com/vishadrajonta" target="_blank" rel="noopener">github.com/vishadrajonta</a></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
