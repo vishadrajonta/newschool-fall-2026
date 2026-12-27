@@ -38,10 +38,7 @@
     nyra: {
       title: "Typography",
       items: [
-        { type: "image", src: "assets/nyra-type.jpg", caption: "Original / reset", alt: "Side-by-side comparison of the original NYRA page and the typographic reset." },
-        { type: "image", src: "assets/nyra-version-1.jpg", caption: "Version 1 · One typeface", alt: "NYRA type activity, version 1, one typeface." },
-        { type: "image", src: "assets/nyra-version-2.jpg", caption: "Version 2 · Three typefaces", alt: "NYRA type activity, version 2, three typefaces." },
-        { type: "image", src: "assets/nyra-notes-v2.jpg", caption: "Version 2 · Type notes", alt: "Type notes for NYRA version 2." },
+        { type: "image", src: "assets/nyra-type.jpg", caption: "Original / reset", alt: "Side-by-side overview of NYRA Version 1 (one typeface) and Version 2 (three typefaces) with type notes." },
       ],
     },
     quotemachine: {
@@ -290,17 +287,9 @@
     }
     lightbox.setAttribute("aria-label", gallery.title);
     stage.innerHTML = "";
-    lightbox.classList.toggle("lightbox--type", id === "nyra");
-    if (id === "nyra") {
-      stage.className = "lightbox__stage type-showcase";
-      stage.appendChild(buildTypeShowcase());
-      stage.scrollTop = 0;
-      showDialog();
-      lightbox.scrollTop = 0;
-      if (!fromHistory) pushModalState({ modal: true, gallery: id }, "#" + id);
-      return;
-    }
+    lightbox.classList.remove("lightbox--type");
     stage.className = "lightbox__stage gallery-grid";
+    if (gallery.items.length === 1) stage.classList.add("gallery-grid--single");
     if (gallery.items.length === 2) stage.classList.add("gallery-grid--pair");
     gallery.items.forEach((item) => {
       const fig = document.createElement("figure");

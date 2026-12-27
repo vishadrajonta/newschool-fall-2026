@@ -676,3 +676,5 @@ a.card__media {
   object-fit: contain;
   object-position: bottom center;
 }
+
+.gallery-grid--single { grid-template-columns: minmax(0, 1fr); max-width: 980px; margin-inline: auto; }
