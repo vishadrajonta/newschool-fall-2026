@@ -315,3 +315,80 @@ a { color: inherit; }
 [data-gallery="gestalt"]:focus-visible .scan-sheet {
   opacity: 1;
 }
+
+/* v7: zoom in slightly, media fills the tile */
+:root { --max: 1500px; }
+body { font-size: 15px; }
+.page { width: min(var(--max), calc(100% - 28px)); }
+.masthead { padding: 68px 0 56px; }
+.masthead h1 { font-size: clamp(2.2rem, 4.8vw, 3.45rem); }
+.filters { padding-bottom: 20px; font-size: 0.96rem; }
+.grid { gap: 14px; padding-bottom: 72px; }
+.card { padding: 12px 12px 0; }
+.card__meta { margin-bottom: 10px; font-size: 0.78rem; }
+.card__title { margin-top: 12px; font-size: 1.22rem; }
+.card__foot { padding: 10px 0 12px; }
+
+.card__media {
+  aspect-ratio: 16 / 10;
+  position: relative;
+}
+.card__media img, .card__media video {
+  object-fit: cover;
+  object-position: center;
+}
+.card__media--wide { aspect-ratio: 16 / 9; }
+.card__media--nyra { aspect-ratio: 1024 / 950; }
+.card__media--portrait { aspect-ratio: 4 / 5; }
+
+[data-gallery="screensaver"] .card__media,
+[data-gallery="nyra"] .card__media,
+[data-gallery="quotemachine"] .card__media { position: relative; }
+
+.scan-sheet--five {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px;
+}
+.scan-sheet--four {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px;
+}
+.scan-sheet--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: 6px;
+  padding: 6px;
+}
+[data-gallery="screensaver"]:hover .scan-sheet,
+[data-gallery="screensaver"]:focus-visible .scan-sheet,
+[data-gallery="nyra"]:hover .scan-sheet,
+[data-gallery="nyra"]:focus-visible .scan-sheet,
+[data-gallery="quotemachine"]:hover .scan-sheet,
+[data-gallery="quotemachine"]:focus-visible .scan-sheet {
+  opacity: 1;
+}
+
+.lightbox__links {
+  display: flex;
+  gap: 16px;
+  margin-left: auto;
+  margin-right: 96px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.lightbox__links:empty { display: none; }
+.lightbox__links a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--ink);
+}
+.lightbox__count { padding-right: 0; }
+
+.scan-sheet img { object-fit: contain; object-position: center; }
+[data-gallery="gestalt"] .card__cover, [data-gallery="gestalt"] .card__media > img { object-fit: contain; }

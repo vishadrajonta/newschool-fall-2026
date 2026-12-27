@@ -29,7 +29,31 @@
       title: "Archive Screensaver",
       items: [
         { type: "video", src: "assets/screensaver-loop.mp4", poster: "assets/screensaver-poster.jpg", caption: "Loop", alt: "Archive Screensaver loop." },
-        { type: "image", src: "assets/screensaver-concepts.jpg", caption: "Concepts board", alt: "Archive Screensaver concepts board." },
+        { type: "image", src: "assets/screensaver-slide-01-source.jpg", caption: "01 · Source", alt: "Archive Screensaver source slide." },
+        { type: "image", src: "assets/screensaver-slide-02-notes.jpg", caption: "02 · Notes", alt: "Archive Screensaver notes slide." },
+        { type: "image", src: "assets/screensaver-slide-03-screensaver.jpg", caption: "03 · Screensaver", alt: "Archive Screensaver slide." },
+        { type: "image", src: "assets/screensaver-slide-04-elements.jpg", caption: "04 · Elements", alt: "Archive Screensaver elements slide." },
+      ],
+    },
+    nyra: {
+      title: "NYRA Type Activity",
+      items: [
+        { type: "image", src: "assets/nyra-type.jpg", caption: "Original / reset", alt: "Side-by-side comparison of the original NYRA page and the typographic reset." },
+        { type: "image", src: "assets/nyra-version-1.jpg", caption: "Version 1 · One typeface", alt: "NYRA type activity, version 1, one typeface." },
+        { type: "image", src: "assets/nyra-version-2.jpg", caption: "Version 2 · Three typefaces", alt: "NYRA type activity, version 2, three typefaces." },
+        { type: "image", src: "assets/nyra-notes-v2.jpg", caption: "Version 2 · Type notes", alt: "Type notes for NYRA version 2." },
+      ],
+    },
+    quotemachine: {
+      title: "quote un-quote",
+      links: [
+        { label: "Live site", href: "https://vishadrajonta.github.io/quotemachine/" },
+        { label: "Code", href: "https://github.com/vishadrajonta/quotemachine" },
+      ],
+      items: [
+        { type: "image", src: "assets/quote-slide-title.jpg", caption: "Title slide", alt: "quote un-quote title slide." },
+        { type: "image", src: "assets/quote-slide-process.jpg", caption: "Process slide", alt: "quote un-quote process slide." },
+        { type: "image", src: "assets/quotemachine.jpg", caption: "Interface", alt: "quote un-quote interface." },
       ],
     },
   };
@@ -69,6 +93,7 @@
   const bar = document.getElementById("lightbox-bar");
   const titleEl = document.getElementById("lightbox-title");
   const countEl = document.getElementById("lightbox-count");
+  const linksEl = document.getElementById("lightbox-links");
 
   function mediaNode(item) {
     if (item.type === "video") {
@@ -112,6 +137,7 @@
   function openLightbox(el, fromHistory) {
     lightbox.classList.remove("lightbox--gallery");
     bar.hidden = true;
+    if (linksEl) linksEl.innerHTML = "";
     caption.hidden = false;
     stage.innerHTML = "";
     stage.className = "lightbox__stage";
@@ -137,6 +163,17 @@
     caption.textContent = "";
     titleEl.textContent = gallery.title;
     countEl.textContent = gallery.items.length + (gallery.items.length === 1 ? " work" : " works");
+    if (linksEl) {
+      linksEl.innerHTML = "";
+      (gallery.links || []).forEach((link) => {
+        const a = document.createElement("a");
+        a.href = link.href;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = link.label;
+        linksEl.appendChild(a);
+      });
+    }
     lightbox.setAttribute("aria-label", gallery.title);
     stage.innerHTML = "";
     stage.className = "lightbox__stage gallery-grid";
