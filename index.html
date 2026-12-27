@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <div class="page">
@@ -35,7 +35,20 @@
         <article class="card card--gallery" data-course="design" data-gallery="scanner" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Scanner Studies">
           <div class="card__meta"><span>GPUB 5002 · Design</span><span data-gallery-count>7 works</span></div>
           <div class="card__media card__media--portrait">
-            <img src="assets/scan-01-lid-on.jpg" width="2000" height="2500" alt="Scan of a magenta toy car on a green scanner bed.">
+            <img class="card__cover" src="assets/scan-01-lid-on.jpg" width="2000" height="2500" alt="Scan of a magenta toy car on a green scanner bed.">
+            <div class="scan-sheet" aria-hidden="true">
+              <div class="scan-sheet__row scan-sheet__row--3">
+                <img src="assets/scan-01-lid-on.jpg" width="2000" height="2500" alt="">
+                <img src="assets/scan-02-lid-off.jpg" width="2000" height="2500" alt="">
+                <img src="assets/scan-03-object-plus.jpg" width="2000" height="2500" alt="">
+              </div>
+              <div class="scan-sheet__row scan-sheet__row--4">
+                <img src="assets/scan-04-object-motion.jpg" width="2000" height="2500" alt="">
+                <img src="assets/scan-05-partner-1.jpg" width="2000" height="2500" alt="">
+                <img src="assets/scan-06-partner-2.jpg" width="2000" height="2500" alt="">
+                <img src="assets/scan-07-partner-3.jpg" width="2000" height="2500" alt="">
+              </div>
+            </div>
           </div>
           <h2 class="card__title">Scanner Studies</h2>
           <div class="card__foot"><span>Flatbed scans</span></div>
@@ -187,6 +200,6 @@
     <p class="lightbox__caption" id="lightbox-caption"></p>
   </dialog>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

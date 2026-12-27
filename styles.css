@@ -270,3 +270,41 @@ a { color: inherit; }
   .lightbox__count { padding-right: 84px; }
 }
 
+
+/* Scanner Studies hover contact sheet */
+[data-gallery="scanner"] .card__media--portrait { position: relative; }
+.scan-sheet {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+.scan-sheet__row {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.scan-sheet__row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.scan-sheet__row--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.scan-sheet img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  background: #ffffff;
+}
+[data-gallery="scanner"]:hover .scan-sheet,
+[data-gallery="scanner"]:focus-visible .scan-sheet {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scan-sheet { transition: none; }
+}
+
