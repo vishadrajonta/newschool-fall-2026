@@ -10,9 +10,6 @@
         { type: "image", src: "assets/scan-02-lid-off.jpg", caption: "02 · Lid off", alt: "Scan of a magenta toy car with the lid off, on a black scanner bed." },
         { type: "image", src: "assets/scan-03-object-plus.jpg", caption: "03 · Object + something else", alt: "Scan of a pink car silhouette over a dark, distorted city map." },
         { type: "image", src: "assets/scan-04-object-motion.jpg", caption: "04 · Object + motion", alt: "Scan of a magenta car stretched by motion across a black scanner bed." },
-        { type: "image", src: "assets/scan-05-partner-1.jpg", caption: "05 · Partner scan 1", alt: "Partner scan of a magenta car repeated and distorted vertically." },
-        { type: "image", src: "assets/scan-06-partner-2.jpg", caption: "06 · Partner scan 2", alt: "Partner scan of a magenta car stretched into vertical bands." },
-        { type: "image", src: "assets/scan-07-partner-3.jpg", caption: "07 · Partner scan 3", alt: "Partner scan of magenta car fragments on a black scanner bed." },
       ],
     },
     screensaver: {
