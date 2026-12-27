@@ -76,12 +76,27 @@
     return node;
   }
 
+  let closingFromPopstate = false;
+
+  function isDialogOpen() {
+    return lightbox.open || lightbox.hasAttribute("open");
+  }
+
   function showDialog() {
+    if (isDialogOpen()) return;
     if (typeof lightbox.showModal === "function") lightbox.showModal();
     else lightbox.setAttribute("open", "");
   }
 
-  function openLightbox(el) {
+  function pushModalState(state, hash) {
+    if (history.state && history.state.modal) {
+      history.replaceState(state, "", hash);
+    } else {
+      history.pushState(state, "", hash);
+    }
+  }
+
+  function openLightbox(el, fromHistory) {
     lightbox.classList.remove("lightbox--gallery");
     bar.hidden = true;
     caption.hidden = false;
@@ -97,9 +112,10 @@
     caption.textContent = el.dataset.caption || "";
     lightbox.setAttribute("aria-label", el.dataset.caption || "Full-size view");
     showDialog();
+    if (!fromHistory) pushModalState({ modal: true }, "#view");
   }
 
-  function openGallery(id) {
+  function openGallery(id, fromHistory) {
     const gallery = galleries[id];
     if (!gallery) return;
     lightbox.classList.add("lightbox--gallery");
@@ -124,12 +140,17 @@
     stage.scrollTop = 0;
     showDialog();
     lightbox.scrollTop = 0;
+    if (!fromHistory) pushModalState({ modal: true, gallery: id }, "#" + id);
   }
 
-  function closeLightbox() {
+  function closeLightbox(fromHistory) {
+    if (fromHistory) closingFromPopstate = true;
     stage.innerHTML = "";
-    if (typeof lightbox.close === "function") lightbox.close();
-    else lightbox.removeAttribute("open");
+    if (isDialogOpen()) {
+      if (typeof lightbox.close === "function") lightbox.close();
+      else lightbox.removeAttribute("open");
+    }
+    closingFromPopstate = false;
   }
 
   document.querySelectorAll("[data-full]").forEach((el) => {
@@ -158,5 +179,23 @@
     if (e.target === stage) closeLightbox();
     if (e.target.classList && e.target.classList.contains("gallery-grid")) closeLightbox();
   });
-  lightbox.addEventListener("close", () => { stage.innerHTML = ""; });
+  lightbox.addEventListener("close", () => {
+    stage.innerHTML = "";
+    if (!closingFromPopstate && history.state && history.state.modal) {
+      history.back();
+    }
+  });
+
+  window.addEventListener("popstate", (e) => {
+    if (e.state && e.state.modal && e.state.gallery && galleries[e.state.gallery]) {
+      openGallery(e.state.gallery, true);
+    } else if (isDialogOpen()) {
+      closeLightbox(true);
+    }
+  });
+
+  const initialHash = window.location.hash.replace(/^#/, "");
+  if (initialHash && galleries[initialHash]) {
+    openGallery(initialHash, true);
+  }
 })();
