@@ -29,12 +29,10 @@
         </div>
 
         <article class="project">
-          <div class="project__info">
-            <p class="project__label">Scan project</p>
+          <div class="project__head">
             <h3>Scanner studies</h3>
-            <p>Two images made on a flatbed scanner in late September. A toy car on the glass, and a car silhouette layered over a distorted city map.</p>
           </div>
-          <div class="project__media pair">
+          <div class="gallery gallery--scans">
             <figure>
               <img src="assets/scan-lid-on.jpg" width="1400" height="1750" alt="Scan of a magenta toy car on a green scanner bed.">
             </figure>
@@ -45,31 +43,25 @@
         </article>
 
         <article class="project">
-          <div class="project__info">
-            <p class="project__label">P1</p>
+          <div class="project__head">
             <h3>Archive Screensaver</h3>
-            <p>Screensaver concepts based on pages from <cite>Baseline</cite> issue 3 (Spring 1997). The final loop animates the circles along the axis of the issue's table of contents.</p>
-            <p class="project__meta">Figma</p>
+            <p class="project__label">P1</p>
           </div>
-          <div class="project__media">
-            <figure>
+          <div class="gallery">
+            <figure class="figure--video">
               <video src="assets/screensaver-loop.mp4" poster="assets/screensaver-poster.jpg" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-label="Archive Screensaver loop: circles moving along a vertical dotted axis."></video>
-              <figcaption>Final loop</figcaption>
             </figure>
             <figure>
               <img src="assets/screensaver-concepts.jpg" width="2200" height="1673" alt="Presentation board: source pages from Baseline, notes, and three screensaver concepts titled Drifting circles, Horizon, and Decay." loading="lazy">
-              <figcaption>Source, notes, and three concepts</figcaption>
             </figure>
           </div>
         </article>
 
         <article class="project">
-          <div class="project__info">
-            <p class="project__label">Type activity</p>
+          <div class="project__head">
             <h3>NYRA Type Activity</h3>
-            <p>A typographic reset of "Strange Bedfellows" from <cite>New York Review of Architecture</cite>, issue 50. The original page is on the left, the reset on the right.</p>
           </div>
-          <div class="project__media">
+          <div class="gallery">
             <figure>
               <img src="assets/nyra-type.jpg" width="1024" height="950" alt="Side-by-side comparison of the original NYRA page and the typographic reset." loading="lazy">
             </figure>
@@ -77,13 +69,10 @@
         </article>
 
         <article class="project">
-          <div class="project__info">
-            <p class="project__label">Type activity</p>
+          <div class="project__head">
             <h3>Type Voices in Figma</h3>
-            <p>One quote by Aasawari Kulkarni set in several type treatments, with notes on how spacing, weight, and alignment change the voice.</p>
-            <p class="project__meta">Figma</p>
           </div>
-          <div class="project__media">
+          <div class="gallery">
             <figure>
               <img src="assets/type-voices.jpg" width="1024" height="752" alt="Three large type treatments of the same quote above a row of six smaller variations." loading="lazy">
             </figure>
@@ -91,17 +80,15 @@
         </article>
 
         <article class="project">
-          <div class="project__info">
-            <p class="project__label">P3 · Human Publishing Machine</p>
+          <div class="project__head">
             <h3>quote un-quote</h3>
-            <p>A web tool that turns podcast and video moments into captioned images. Paste a YouTube link, pick lines from the transcript, grab frames, style the captions, and download them as PNGs or a zip.</p>
-            <p class="project__meta">HTML, CSS, JavaScript, Canvas, YouTube IFrame API</p>
+            <p class="project__label">P3 · Human Publishing Machine</p>
             <p class="project__links">
               <a href="https://vishadrajonta.github.io/quotemachine/" target="_blank" rel="noopener">Live site</a>
               <a href="https://github.com/vishadrajonta/quotemachine" target="_blank" rel="noopener">Code</a>
             </p>
           </div>
-          <div class="project__media">
+          <div class="gallery">
             <figure>
               <img src="assets/quotemachine.jpg" width="1200" height="750" alt="quote un-quote interface with instructions, a YouTube link field, and caption styling controls." loading="lazy">
             </figure>
@@ -109,8 +96,8 @@
         </article>
 
         <div class="project project--list">
-          <div class="project__info">
-            <p class="project__label">Other assignments</p>
+          <div class="project__head">
+            <h3 class="project__label-heading">Other assignments</h3>
           </div>
           <ul class="plain-list">
             <li>Hello World GIF</li>
@@ -128,21 +115,10 @@
           <p class="course__code">GPUB 5001</p>
         </div>
 
-        <article class="project">
-          <div class="project__info">
-            <p class="project__label">Opinion piece</p>
-            <h3>If You Ain't Cheating, You Ain't Tryin</h3>
-            <p>On Manchester City's guilty verdict for breaking English football's financial rules, arguing that Financial Fair Play has done little to make the game fairer and should be scrapped.</p>
-          </div>
-        </article>
-
-        <article class="project">
-          <div class="project__info">
-            <p class="project__label">Final assignment</p>
-            <h3>Is VAR Perfect?</h3>
-            <p>An argued look at VAR in the Premier League, set against a season in which one-time winners slide and the usual contenders stumble.</p>
-          </div>
-        </article>
+        <ul class="plain-list plain-list--titles">
+          <li>If You Ain't Cheating, You Ain't Tryin <span>Opinion piece</span></li>
+          <li>Is VAR Perfect? <span>Final assignment</span></li>
+        </ul>
       </section>
 
       <!-- PSAM 5505 -->
@@ -153,18 +129,15 @@
         </div>
 
         <article class="project">
-          <div class="project__info">
-            <p class="project__label">Final project</p>
+          <div class="project__head">
             <h3>Im-prompt-u</h3>
-            <p>Paste a rough prompt and get a clearer one back. Grok, through the xAI API, asks questions first, then rewrites. Three tiers: Standard, Pro, and Rage Prompt. A Test button sends the old and new prompts to Grok side by side.</p>
-            <p class="project__meta">HTML, CSS, JavaScript, xAI API, Node, Vercel</p>
+            <p class="project__label">Final project</p>
             <p class="project__links">
               <a href="https://im-prompt-u-psi.vercel.app/" target="_blank" rel="noopener">Live site</a>
               <a href="https://github.com/vishadrajonta/im-prompt-u" target="_blank" rel="noopener">Code</a>
             </p>
-            <p class="project__note">The live site asks for a passcode.</p>
           </div>
-          <div class="project__media">
+          <div class="gallery">
             <figure>
               <img src="assets/impromptu.jpg" width="1200" height="750" alt="Im-prompt-u: a dark page with a prompt box and Standard, Pro, and Rage Prompt tiers." loading="lazy">
             </figure>
@@ -172,18 +145,15 @@
         </article>
 
         <article class="project">
-          <div class="project__info">
-            <p class="project__label">Chess project</p>
+          <div class="project__head">
             <h3>Morphy v2</h3>
-            <p>A form-driven chess openings chatbot covering 106 openings. Each answer gives the moves, the main idea, and a Lichess link. It handles follow-ups and keeps a wishlist of openings to learn.</p>
-            <p class="project__meta">JavaScript, forms, DOM events</p>
             <p class="project__links">
               <a href="https://vishadrajonta.github.io/morphy-v2/" target="_blank" rel="noopener">Live site</a>
               <a href="https://github.com/vishadrajonta/morphy-v2" target="_blank" rel="noopener">Code</a>
               <a href="https://vishadrajonta.github.io/morphy/" target="_blank" rel="noopener">First version</a>
             </p>
           </div>
-          <div class="project__media">
+          <div class="gallery">
             <figure>
               <img src="assets/morphy-v2.jpg" width="1200" height="750" alt="Morphy v2: a chess openings chat with suggestion chips and a wishlist panel." loading="lazy">
             </figure>
@@ -191,17 +161,14 @@
         </article>
 
         <article class="project">
-          <div class="project__info">
-            <p class="project__label">Midterm</p>
+          <div class="project__head">
             <h3>X Bookmarks</h3>
-            <p>Search and organize my own X bookmarks. A small Node server signs in with OAuth 2.0 and passes requests to the X API, since X blocks direct calls from the browser.</p>
-            <p class="project__meta">JavaScript, Node, X API, OAuth 2.0</p>
+            <p class="project__label">Midterm</p>
             <p class="project__links">
               <a href="https://github.com/vishadrajonta/x-bookmarks" target="_blank" rel="noopener">Code</a>
             </p>
-            <p class="project__note">Runs locally with a Node server.</p>
           </div>
-          <div class="project__media">
+          <div class="gallery">
             <figure>
               <img src="assets/x-bookmarks.jpg" width="1200" height="750" alt="X Bookmarks: a dark interface with folders on the left and a bookmark search field." loading="lazy">
             </figure>
@@ -209,8 +176,8 @@
         </article>
 
         <div class="project project--list">
-          <div class="project__info">
-            <p class="project__label">Class exercises</p>
+          <div class="project__head">
+            <h3 class="project__label-heading">Class exercises</h3>
           </div>
           <ul class="plain-list">
             <li>Class 1 — Create a Decision Tree</li>
@@ -231,17 +198,14 @@
         </div>
 
         <article class="project">
-          <div class="project__info">
-            <p class="project__label">First draft</p>
+          <div class="project__head">
             <h3>NYC.exe</h3>
-            <p>A games site about everyday life in New York City, styled like an early-2000s web page, with subway-sign navigation, a guestbook, and a fake dial-up intro. Browser games: Logo Builder, Midtown Drive, Everything Bagel, and Rooftop Run.</p>
-            <p class="project__meta">HTML, CSS, JavaScript</p>
             <p class="project__links">
               <a href="https://vishadrajonta.github.io/nyclip/" target="_blank" rel="noopener">Live site</a>
               <a href="https://github.com/vishadrajonta/nyclip" target="_blank" rel="noopener">Code</a>
             </p>
           </div>
-          <div class="project__media">
+          <div class="gallery">
             <figure>
               <img src="assets/nyc-exe.jpg" width="1200" height="750" alt="NYC.exe: an early-2000s style games page with a skyline and subway-line navigation." loading="lazy">
             </figure>
