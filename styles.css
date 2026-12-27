@@ -440,9 +440,6 @@ body { font-size: 13px; }
   object-fit: cover;
   object-position: top center;
 }
-.card__media--x img {
-  object-position: left top;
-}
 
 .card__desc {
   margin: 6px 0 0;
@@ -488,4 +485,194 @@ a.card__media {
 [data-course="cpcj"] .card__media img {
   object-fit: cover;
   object-position: center;
+}
+
+
+/* v11: Typography modal */
+.scan-sheet--nyra {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: 8px;
+  padding: 10px 8px 8px;
+  align-items: stretch;
+}
+.scan-sheet--nyra figure {
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.scan-sheet--nyra img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  object-position: top center;
+  border: 1px solid #e6e6e6;
+  background: #fff;
+}
+.scan-sheet--nyra figcaption {
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #666;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.type-showcase {
+  display: block;
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  padding: 36px 28px 72px;
+}
+.type-showcase__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+.type-kicker {
+  margin: 0 0 14px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #444;
+}
+.type-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.type-hero img {
+  width: min(100%, 520px);
+  height: auto;
+  border: 1px solid #e4e4e4;
+  background: #fff;
+}
+.type-row {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  gap: 36px 48px;
+  align-items: start;
+  padding-top: 8px;
+  border-top: 1px solid #ececec;
+}
+.type-specimen {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.type-specimen img {
+  width: 100%;
+  height: auto;
+  border: 1px solid #e4e4e4;
+  background: #f7f4ee;
+}
+.type-specimen figcaption {
+  margin-top: 10px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #666;
+}
+.type-notes {
+  border: 1px solid #e6e6e6;
+  padding: 18px 18px 16px;
+  background: #fff;
+}
+.type-notes h3 {
+  margin: 0 0 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.type-notes dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 8px 14px;
+}
+.type-notes dt {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #222;
+}
+.type-notes dd {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: #444;
+}
+.type-notes__why {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid #ececec;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: #333;
+}
+.type-notes__why span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #222;
+}
+.type-compare {
+  border-top: 1px solid #ececec;
+  padding-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.type-compare img {
+  width: min(100%, 800px);
+  height: auto;
+  border: 1px solid #e4e4e4;
+}
+
+@media (max-width: 760px) {
+  .type-showcase { padding: 22px 16px 56px; }
+  .type-showcase__inner { gap: 36px; }
+  .type-row {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .type-specimen { align-items: center; width: 100%; }
+  .type-specimen img { width: auto; max-width: 100%; }
+  .type-notes dl { grid-template-columns: 78px minmax(0, 1fr); }
+  .scan-sheet--nyra figcaption { font-size: 0.52rem; }
+}
+
+.type-specimen,
+.type-notes { min-width: 0; max-width: 100%; }
+.type-specimen img { max-width: 100%; height: auto; }
+.scan-sheet--nyra {
+  align-items: start;
+}
+.scan-sheet--nyra img {
+  height: auto;
+  max-height: calc(100% - 18px);
+  flex: 0 1 auto;
+}
+
+.scan-sheet--nyra { align-items: stretch; }
+.scan-sheet--nyra figure { height: 100%; justify-content: flex-end; }
+.scan-sheet--nyra img {
+  height: auto;
+  max-height: calc(100% - 18px);
+  object-fit: contain;
+  object-position: bottom center;
 }

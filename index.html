@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
   <div class="page">
@@ -91,11 +91,19 @@
           <div class="card__meta"><span>GPUB 5002 · Design</span><span>Type</span></div>
           <div class="card__media card__media--portrait card__media--nyra">
             <img class="card__cover" src="assets/nyra-strange-bedfellows.jpg" width="1198" height="1346" alt="Strange Bedfellows, the NYRA typographic reset, with the Statue of Liberty and Chrysler Building illustration.">
-            <div class="scan-sheet scan-sheet--four" aria-hidden="true">
-              <img src="assets/nyra-type.jpg" width="1024" height="950" alt="">
-              <img src="assets/nyra-version-1.jpg" width="420" height="1024" alt="">
-              <img src="assets/nyra-version-2.jpg" width="367" height="1024" alt="">
-              <img src="assets/nyra-notes-v2.jpg" width="360" height="837" alt="">
+            <div class="scan-sheet scan-sheet--nyra" aria-hidden="true">
+              <figure>
+                <img src="assets/nyra-strange-bedfellows.jpg" width="1198" height="1346" alt="">
+                <figcaption>Reset</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/nyra-version-1.jpg" width="420" height="1024" alt="">
+                <figcaption>Version 1</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/nyra-version-2.jpg" width="367" height="1024" alt="">
+                <figcaption>Version 2</figcaption>
+              </figure>
             </div>
           </div>
           <h2 class="card__title">Typography</h2>
@@ -152,17 +160,6 @@
           </div>
         </article>
 
-        <article class="card card--site" data-course="web" data-site="https://github.com/vishadrajonta/x-bookmarks">
-          <div class="card__meta"><span>PSAM 5505 · Web</span><span>Midterm</span></div>
-          <a class="card__media card__media--x" href="https://github.com/vishadrajonta/x-bookmarks" target="_blank" rel="noopener" aria-label="Open X Bookmarks on GitHub">
-            <img src="assets/x-bookmarks.jpg" width="1200" height="750" alt="X Bookmarks: a dark interface with folders on the left and a bookmark search field." loading="lazy">
-          </a>
-          <h2 class="card__title">X Bookmarks</h2>
-          <p class="card__desc">Search and organize X bookmarks through a Node server that signs in with OAuth 2.0.</p>
-          <div class="card__foot">
-            <a href="https://github.com/vishadrajonta/x-bookmarks" target="_blank" rel="noopener">Code</a>
-          </div>
-        </article>
 
         
 
@@ -216,6 +213,6 @@
     <p class="lightbox__caption" id="lightbox-caption"></p>
   </dialog>
 
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>
