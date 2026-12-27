@@ -1194,3 +1194,410 @@ a.card__media {
   .gallery-intro { margin-bottom: 28px; padding-bottom: 28px; }
   .prompt-overlay { font-size: 0.86rem; }
 }
+
+/* v17: MUCH larger Photoshop Exercise prompt overlays */
+.prompt-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 32px 28px;
+  background: rgba(10, 12, 16, 0.88);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+.prompt-overlay__kicker {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+.prompt-overlay__title {
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(1.95rem, 3.1vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  max-width: 15ch;
+}
+.prompt-overlay__sub {
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 2px solid rgba(255, 255, 255, 0.28);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: clamp(0.98rem, 1.35vw, 1.18rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 30ch;
+}
+@media (max-width: 760px) {
+  .prompt-overlay { padding: 26px 22px; gap: 12px; }
+  .prompt-overlay__title { font-size: clamp(1.85rem, 7.5vw, 2.35rem); }
+  .prompt-overlay__sub { font-size: 1rem; }
+}
+
+/* v17: CPCJ Sports News photo-headline tile covers */
+.card__media--sports {
+  position: relative;
+  overflow: hidden;
+  background: #0e1116;
+}
+.card__media--sports .card__cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card--sports:hover .card__media--sports .card__cover,
+.card--sports:focus-visible .card__media--sports .card__cover {
+  transform: scale(1.035);
+}
+.sports-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 7px;
+  padding: 20px 16px 18px;
+  background: linear-gradient(
+    to top,
+    rgba(8, 10, 14, 0.96) 0%,
+    rgba(8, 10, 14, 0.78) 38%,
+    rgba(8, 10, 14, 0.22) 66%,
+    rgba(8, 10, 14, 0.04) 100%
+  );
+  color: #ffffff;
+  pointer-events: none;
+}
+.sports-cover__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f4f4f5;
+}
+.sports-cover__kicker::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 2.5px;
+  background: #e11d48;
+  flex: none;
+}
+[data-gallery="cpcj-var"] .sports-cover__kicker::before {
+  background: #38bdf8;
+}
+.sports-cover__hed {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(1.22rem, 1.85vw, 1.52rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+.sports-cover__byline {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  margin-top: 2px;
+}
+
+/* v17: Full-viewport Sports News Website Reader */
+.sports-site {
+  min-height: 100dvh;
+  background: #ffffff;
+  color: #121417;
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+  -webkit-font-smoothing: antialiased;
+}
+.sports-site__bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  height: 54px;
+  padding: 0 28px;
+  background: #0e1116;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.sports-site__back {
+  justify-self: start;
+  border: 0;
+  background: transparent;
+  padding: 6px 0;
+  cursor: pointer;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.74);
+  transition: color 120ms ease;
+}
+.sports-site__back:hover { color: #ffffff; }
+.sports-site__mast {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ffffff;
+  white-space: nowrap;
+}
+.sports-site__mast-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e11d48;
+  display: inline-block;
+}
+.sports-site--var .sports-site__mast-dot { background: #38bdf8; }
+.sports-site__meta-right {
+  justify-self: end;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+}
+
+.sports-article {
+  width: 100%;
+  padding: 52px 24px 96px;
+}
+.sports-hero {
+  width: min(860px, 100%);
+  margin: 0 auto 40px;
+}
+.sports-hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e11d48;
+  margin: 0 0 18px;
+}
+.sports-site--var .sports-hero__kicker { color: #0284c7; }
+.sports-hero__kicker::before {
+  content: "";
+  width: 24px;
+  height: 3px;
+  background: currentColor;
+  display: inline-block;
+}
+.sports-hero__hed {
+  margin: 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(2.35rem, 5.2vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -0.028em;
+  color: #0e1116;
+}
+.sports-hero__dek {
+  margin: 18px 0 0;
+  max-width: 680px;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(1.22rem, 2vw, 1.48rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.42;
+  color: #464c56;
+}
+.sports-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-top: 26px;
+  padding: 14px 0;
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11.5px;
+  color: #525866;
+}
+.sports-byline__author {
+  color: #0e1116;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.sports-byline__details {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 10.5px;
+  color: #6b7280;
+}
+
+.sports-hero-fig {
+  width: min(980px, 100%);
+  margin: 0 auto 44px;
+}
+.sports-hero-fig img,
+.sports-inline-fig img {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #0e1116;
+}
+.sports-hero-fig figcaption,
+.sports-inline-fig figcaption {
+  margin-top: 11px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eceef2;
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #525866;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+.sports-fig-credit {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  color: #7a8190;
+  letter-spacing: 0.02em;
+}
+
+.sports-body {
+  width: min(680px, 100%);
+  margin: 0 auto;
+}
+.sports-body p {
+  margin: 0 0 24px;
+  font-size: 19.5px;
+  line-height: 1.72;
+  color: #1a1d24;
+  font-optical-sizing: auto;
+}
+.sports-body p.sports-lede::first-letter {
+  float: left;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 4.15rem;
+  font-weight: 700;
+  line-height: 0.84;
+  padding: 6px 12px 0 0;
+  color: #0e1116;
+}
+.sports-subhed {
+  margin: 46px 0 18px;
+  padding-top: 18px;
+  border-top: 2px solid #0e1116;
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #0e1116;
+}
+.sports-divider {
+  margin: 40px auto;
+  text-align: center;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 14px;
+  letter-spacing: 0.65em;
+  color: #9ca3af;
+  user-select: none;
+}
+.sports-pullquote {
+  margin: 40px -28px;
+  padding: 22px 0 22px 26px;
+  border-left: 4px solid #e11d48;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: clamp(1.42rem, 2.3vw, 1.78rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #0e1116;
+}
+.sports-site--var .sports-pullquote {
+  border-left-color: #0284c7;
+}
+.sports-inline-fig {
+  width: min(840px, calc(100% + 160px));
+  margin: 44px 0 44px -80px;
+}
+.sports-colophon {
+  width: min(680px, 100%);
+  margin: 56px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid #d9dde4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  color: #6b7280;
+}
+.sports-colophon__back {
+  border: 1px solid #121417;
+  background: transparent;
+  color: #121417;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: background 120ms ease, color 120ms ease;
+}
+.sports-colophon__back:hover {
+  background: #121417;
+  color: #ffffff;
+}
+
+@media (max-width: 860px) {
+  .sports-site__bar { padding: 0 16px; height: 50px; }
+  .sports-site__meta-right { display: none; }
+  .sports-site__bar { grid-template-columns: auto 1fr; }
+  .sports-site__mast { justify-self: end; font-size: 10.5px; letter-spacing: 0.12em; }
+  .sports-article { padding: 30px 16px 72px; }
+  .sports-hero { margin-bottom: 26px; }
+  .sports-hero-fig { margin-bottom: 30px; }
+.sports-site__back:focus:not(:focus-visible) { outline: none; }
+.sports-site { overflow-x: clip; }
+.sports-body { overflow-wrap: break-word; }

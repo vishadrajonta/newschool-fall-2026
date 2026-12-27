@@ -35,6 +35,14 @@
         { type: "image", src: "assets/screensaver-slide-04-elements.jpg", caption: "04 · Elements", alt: "Archive Screensaver elements slide." },
       ],
     },
+    "cpcj-opinion": {
+      title: "If you ain't cheating, you ain't trying",
+      items: [],
+    },
+    "cpcj-var": {
+      title: "Is VAR ... Perfect?",
+      items: [],
+    },
     nyra: {
       title: "Typography",
       items: [
@@ -132,7 +140,7 @@
 
   function openLightbox(el, fromHistory) {
     lightbox.classList.remove("lightbox--gallery");
-    lightbox.classList.remove("lightbox--type");
+    lightbox.classList.remove("lightbox--type", "lightbox--sports");
     bar.hidden = true;
     if (linksEl) linksEl.innerHTML = "";
     caption.hidden = false;
@@ -311,6 +319,372 @@
     return root;
   }
 
+
+  const SPORTS_ARTICLES = {
+  "cpcj-opinion": {
+    "theme": "opinion",
+    "desk": "Premier League · Opinion",
+    "kicker": "Premier League · Opinion",
+    "headline": "If you ain't cheating, you ain't trying",
+    "dek": "Manchester City's guilty verdict should put English football's spending rules on trial",
+    "author": "Vishad Raj Onta",
+    "course": "Fall 2026 · GPUB 5001 · CPCJ",
+    "readTime": "5 min read",
+    "hero": {
+      "src": "assets/cpcj-opinion-hero.jpg?v=17",
+      "caption": "The Etihad Stadium in Manchester, home of Manchester City.",
+      "credit": "Photo: Sarmad Yaseen / Wikimedia Commons (CC BY-SA 4.0)",
+      "alt": "Wide view of the Etihad Stadium pitch and stands in Manchester."
+    },
+    "blocks": [
+      {
+        "type": "p",
+        "text": "In September, an independent commission found Manchester City guilty of breaking English football's financial rules, ruling that the club had under-reported costs and inflated revenue through much of the 2010s so it could outspend its rivals on the world's best players."
+      },
+      {
+        "type": "p",
+        "text": "City maintained their innocence and lodged an appeal on 1 October, but rival fans reached their own verdict long ago, greeting the team at every ground this season with “You cheating bastards” chants."
+      },
+      {
+        "type": "p",
+        "text": "As a Liverpool fan, I have watched City pip my club to more trophies than I would like to remember, so I have every reason to join in. Yet I am on City’s side. The rules City broke, known as Financial Fair Play, have done little to make English football fairer, and they need to be scrapped or rebuilt from the ground up."
+      },
+      {
+        "type": "quote",
+        "text": "“Yet I am on City’s side. The rules City broke, known as Financial Fair Play, have done little to make English football fairer, and they need to be scrapped or rebuilt from the ground up.”"
+      },
+      {
+        "type": "subhed",
+        "text": "A CLOSED SHOP"
+      },
+      {
+        "type": "p",
+        "text": "The English Premier League, by far the most watched league in the world, works very differently from American sport. In this twenty-team, thirty-eight gameweek long competition, there is no draft, no salary cap, and no system that sends promising players to struggling teams. Clubs buy and sell players on an open market, and the richest clubs usually get the best of them."
+      },
+      {
+        "type": "p",
+        "text": "Over the decades, this has produced a footballing aristocracy of four to six clubs, among them Manchester United, Liverpool, Arsenal and Chelsea, whose history of winning brings global fan bases, bigger sponsors and regular places in lucrative European competitions, which in turn pay for more winning."
+      },
+      {
+        "type": "p",
+        "text": "Jamie Carragher, the former Liverpool defender turned television pundit, put it bluntly last week when he said that Aston Villa would never become a club like Manchester United, and that United could poach Villa's best players whenever they wanted."
+      },
+      {
+        "type": "p",
+        "text": "Villa responded with legal action and Carragher withdrew the comment as clumsy, while the club's chairman Nassef Sawiris insisted that \"Aston Villa will not allow anyone to stop our ascension in English and European football.\""
+      },
+      {
+        "type": "p",
+        "text": "It was a spirited response, but Carragher had a point. When a smaller club does enjoy a breakthrough season, its stars tend to be gone by the following summer."
+      },
+      {
+        "type": "subhed",
+        "text": "FAIR PLAY FOR WHOM?"
+      },
+      {
+        "type": "p",
+        "text": "Financial Fair Play was introduced in 2011 to stop clubs from spending money they did not earn, protecting them from debt and, in theory, leveling the playing field."
+      },
+      {
+        "type": "p",
+        "text": "In practice, tying spending to income has done the opposite. Clubs that already earn the most can keep spending the most, while an ambitious club with a wealthy owner is forbidden from investing its way into contention."
+      },
+      {
+        "type": "p",
+        "text": "City are the clearest example. Bought by Abu Dhabi owners in 2008, the club poubred in money faster than the rules allowed, which the commission now calls a breach. I would call it the only realistic route a club like City had into the elite, and even that took the best part of two decades."
+      },
+      {
+        "type": "figure",
+        "src": "assets/cpcj-opinion-inline.jpg?v=17",
+        "caption": "Manchester City and Liverpool meet under the lights at the Etihad Stadium.",
+        "credit": "Photo: Timmy96 / Wikimedia Commons (CC0)",
+        "alt": "Manchester City and Liverpool players on the pitch at the Etihad Stadium."
+      },
+      {
+        "type": "p",
+        "text": "It is also worth remembering what that money bought. City built one of Europe's best academies, played some of the finest football the league has seen, and between 2018 and 2022 fought title races with Liverpool that went down to the final day more than once. For fans of either club, it was football at its very best."
+      },
+      {
+        "type": "subhed",
+        "text": "SPEND MORE GET TAXED"
+      },
+      {
+        "type": "p",
+        "text": "The fix I would propose comes in two parts, and each one covers the other's weakness."
+      },
+      {
+        "type": "p",
+        "text": "The first is spending freedom: let owners invest as much as they like, so long as the money is guaranteed and no club is left to collapse. In practice, that could mean owners depositing future spending commitments upfront, or posting a bond that the league can draw on if they walk away. The point of financial regulation should be protecting clubs, which are often more than a century old and central to their towns, from reckless owners, not protecting the established order from new money."
+      },
+      {
+        "type": "p",
+        "text": "Under that system, what City did would not have been a breach at all. If one owner can turn City into champions, there is no reason the next one should not try at Villa, Newcastle or Everton, and fans of those clubs would finally have something other than a lucky season to hope for."
+      },
+      {
+        "type": "p",
+        "text": "The obvious objection is that this would widen the gap with the rest of Europe, drawing the best players to England and letting English clubs dominate continental competition, though anyone who has watched the transfer market in recent years will notice that this is well under way already. The Premier League is the richest league in the world by some distance, and pretending otherwise through a set of rules that only bind the clubs trying to catch up helps nobody."
+      },
+      {
+        "type": "p",
+        "text": "Spending freedom on its own, though, risks simply replacing one aristocracy with another, made up of whichever clubs attract the deepest-pocketed owners. That is where the second part comes in."
+      },
+      {
+        "type": "p",
+        "text": "The second is a luxury tax of the sort the NBA uses, in which clubs that spend above a set threshold pay a heavy levy on the excess, and the money goes to the clubs below it. The rate would rise the further a club goes over the line, and rise again for clubs that go over it year after year, so that permanent overspending becomes very expensive."
+      },
+      {
+        "type": "p",
+        "text": "The beauty of the system is that it does not tell anyone to stop. Manchester United can still sign whoever they want, but every marquee signing would hand money to a Brentford or a Bournemouth to improve their own squads, keep hold of their best players for another season, or invest in their academies. The richer the elite get, the stronger their competition becomes."
+      },
+      {
+        "type": "quote",
+        "text": "“Together, the two measures would let ambitious clubs rise without forcing the big ones down, and make sure the rising tide lifts every boat.”"
+      },
+      {
+        "type": "p",
+        "text": "Together, the two measures would let ambitious clubs rise without forcing the big ones down, and make sure the rising tide actually reaches the bottom of the table."
+      },
+      {
+        "type": "p",
+        "text": "The result would be a league with fresh rivalries, more opportunities for young players, and some hope for supporters outside the elite. Starting every season knowing your team will likely win nothing is a bleak life."
+      }
+    ]
+  },
+  "cpcj-var": {
+    "theme": "var",
+    "desk": "Premier League · Analysis",
+    "kicker": "Premier League · Analysis",
+    "headline": "Is VAR ... Perfect?",
+    "dek": "Ten official errors, 35 overturned calls, and why football’s most debated technology deserves more credit than it gets.",
+    "author": "Vishad Raj Onta",
+    "course": "Fall 2026 · GPUB 5001 · CPCJ",
+    "readTime": "6 min read",
+    "hero": {
+      "src": "assets/cpcj-var-hero.jpg?v=17",
+      "caption": "A VAR review decision displayed on the stadium screen at the Etihad Stadium.",
+      "credit": "Photo: Rlwjones / Wikimedia Commons (CC BY-SA 4.0)",
+      "alt": "Stadium screen showing DECISION GOAL NO OFFSIDE with the VAR logo."
+    },
+    "blocks": [
+      {
+        "type": "p",
+        "text": "In the English Premier League, we are in the midst of yet another fascinating season, perhaps stranger than most that have come before it."
+      },
+      {
+        "type": "p",
+        "text": "One-time perennial winners Manchester United are staring at odds of relegation that get shorter and shorter every week as they yet again fail to win. Their neighbourhood rivals in the sky blue, Manchester City, are coping with post-Pep depression while wondering about consequences of their financial foul play - of what punishment and how harsh."
+      },
+      {
+        "type": "p",
+        "text": "Stalwarts Chelsea and Liverpool are in transition and have young, expensive squads, and are both headed by brand new Spanish managers with a lot to prove. Both teams will likely finish high in the league but they seem far too inconsistent to win it all."
+      },
+      {
+        "type": "p",
+        "text": "Arsenal have been able to take advantage of all this top-tier chaos and look the most probable champions, as they look to repeat last year’s triumph. But while they employ some of the best defensive talent in the league, they have not found a source of regular goals and have been drawing a lot recently, which is not a good predictor of title winning."
+      },
+      {
+        "type": "p",
+        "text": "Elsewhere, Arsenal’s North London rivals Tottenham are bouncing back from almost getting relegated last year, while West London club Brentford may be surprised to find themselves in fifth place fifteen games in. Leeds, Villa and Hull have all exceeded expectations. But outside of the regulars, the clear stand-out team have been Brighton, who in third are a point ahead of Liverpool and a point behind Manchester City."
+      },
+      {
+        "type": "p",
+        "text": "The league is far from decided and feels more equal and uncertain than ever, as it simmers into a festive period where teams will play five games over two weeks with Christmas and New Years in between."
+      },
+      {
+        "type": "divider"
+      },
+      {
+        "type": "p",
+        "text": "In the midst of all of this merriment, there has been the consistent, classic complain of bad officiating. Some of this criticism is that the on-field referee calls soft fouls. But most of the anger is directed at the Video Assistant Referee - VAR."
+      },
+      {
+        "type": "p",
+        "text": "Fans are frustrated at how often the VAR has seemingly gotten calls wrong. But has it?"
+      },
+      {
+        "type": "p",
+        "text": "In the fifteen gameweeks played yet, there have already been ten official errors made by VAR as ruled by an independent review panel."
+      },
+      {
+        "type": "p",
+        "text": "The majority are situations in which VAR failed to step in, mostly fouls that should have been penalties but were not given. It is strange that so many of the mistakes are of this nature. Perhaps these fouls may be obvious penalties when observed objectively and in slow-motion, but in real-time high-pressure game conditions, they were let go by the referee."
+      },
+      {
+        "type": "p",
+        "text": "After all, a penalty almost always turns into a goal, and soccer matches are won and lost on single goals. This would explain the hesitancy of referees to call them."
+      },
+      {
+        "type": "p",
+        "text": "Another gripe has been that VAR has favored league leaders Arsenal disproportionately. The official stats say that Arsenal may have benefitted from wrong VAR calls thrice, but they have also been wronged twice."
+      },
+      {
+        "type": "figure",
+        "src": "assets/cpcj-var-inline.jpg?v=17",
+        "caption": "The Emirates Stadium pitch in North London, home of league leaders Arsenal.",
+        "credit": "Photo: Arsenal mjh / Wikimedia Commons (Public domain)",
+        "alt": "Wide view of the Emirates Stadium pitch and red-and-white stands."
+      },
+      {
+        "type": "p",
+        "text": "Perhaps this perception stems from the fact that the decisions that went in favor of Arsenal were more memorable."
+      },
+      {
+        "type": "p",
+        "text": "Both the decisions VAR got wrong against Arsenal came in games that Arsenal won anyway. These felt inconsequential. But all three of the decisions that went in favor of Arsenal came against Liverpool (one) and Man City (two) - two of Arsenal’s closest rivals for the title. And all of them, if given correctly, would have resulted in different results."
+      },
+      {
+        "type": "p",
+        "text": "Most memorable was when the ball struck Arsenal striker Gyokeres’ hands right at the end of their game against City, which the panel ruled should have resulted in a penalty to City. That decision hurt for City not only because of the points not won, but because of missing out on the sense of momentum that comes from beating a title rival in added time."
+      },
+      {
+        "type": "p",
+        "text": "In all of this, particularly strange is that eight of the ten wrong decisions occurred in matches where at least one, and often both, involved Arsenal, Liverpool, Man Utd, Man City, Chelsea of the traditional top 6. Most matches in the premier league statistically do not feature either team. Perhaps players are simply motivated to try harder in these bigger games, which leads to more chaos and more decisions going to VAR?"
+      },
+      {
+        "type": "p",
+        "text": "Or maybe there is some cosmic simulation glitch at play where the great amount of attention on the spectacle makes a controversial moment more likely."
+      },
+      {
+        "type": "divider"
+      },
+      {
+        "type": "p",
+        "text": "The social-media-podcast-clip era of the premier league has a very short-term memory and favors absolutes over nuance. Pundits and fans treat every failure to win like a disaster, while every victory is proof that the team is finally getting it right and will surely turn it around."
+      },
+      {
+        "type": "p",
+        "text": "Opinions about VAR are similarly charged. Ex-players are headlined as ‘furious’ about yet another officiating failing. “Every week is a different apology. They need to really regroup and get rid of it, or fix it,” went a soundbite from ex-Liverpool captain Steven Gerrard following the Arsenal-City handball incident."
+      },
+      {
+        "type": "p",
+        "text": "However, an objective look at the stats shows that VAR has gotten it right 35 times, against the ten errors. And the same independent review panel mentioned earlier reviewed 315 incidents and found that 86% of original on-field calls were correct. VAR pushed that percentage up to 96%. VAR clearly makes the league more accurate: from a B letter grade to an A. The problem is that it gets no credit when it gets it right, but gets excoriated when it gets it wrong."
+      },
+      {
+        "type": "quote",
+        "text": "“However, an objective look at the stats shows that VAR has gotten it right 35 times, against the ten errors. A 78% success rate.”"
+      },
+      {
+        "type": "p",
+        "text": "It is important remember that VAR has been a part of the Premier League for seven years now, since clubs voted unanimously to bring it in, in the 2019-20 season. They then voted 19-1 to keep it in a 2024 vote."
+      },
+      {
+        "type": "p",
+        "text": "The main gripe with VAR is that if you are going to interfere with the sacred continuous dyanamism of soccer, of the promise of two non-stop forty-five minute halves of defense flowing into attack, if you are going to mess up the build up and release of emotion after a goal with the drawn out and awkward pause of a VAR check, then the least fans can expect is 100% accuracy in terms of getting the calls right."
+      },
+      {
+        "type": "p",
+        "text": "Over all this time, the Premier League has made VAR errors. Sometimes really bad ones. But as a whole, the Premier League has approached VAR with a humble, open approach that is very commendable. They have used errors to learn how to use this somewhat awkward technology better, to get more calls correct and reduce breaks to game flow. After a particularly bad mix-up in 2022, a new communication protocol was adopted within a week."
+      },
+      {
+        "type": "p",
+        "text": "In 2020, VAR was being called upon on every small call and offside lines were being drawn by hand. This evolved into more weight given to the Referee’s original call, a pitch-side monitor for the official to check, and semi-automated offside calls. Referees also must now announce review outcomes to the crowd, and the review panel publishes verdicts on decisions every week."
+      },
+      {
+        "type": "p",
+        "text": "And at this point, calls to completely get rid of it would be somewhat unrealistic. Fans, and clubs, are clearly willing to make the trade-off of a slightly more interrupted game for a more accurate end result. A great success has been how none of the ten errors this season involved offsides: this is one area of officiating the game that has been largely solved."
+      },
+      {
+        "type": "divider"
+      },
+      {
+        "type": "p",
+        "text": "The expectation when VAR was brought in was that this would completely solve referee error. Seven years later, the conclusion to draw seems to be that there will always be dubious incidents in a game of soccer, moments where it is impossible to decide a call objectively even with the luxury of slow-mo replay."
+      },
+      {
+        "type": "quote",
+        "text": "“Seven years later, the conclusion to draw seems to be that there will always be dubious incidents in a game of soccer, moments where it is impossible to decide a call objectively even with the luxury of slow-mo replay.”"
+      },
+      {
+        "type": "p",
+        "text": "Perhaps there is a final-stage of an AI-powered, borderline omniscient VAR that gets every call right and immediately at that. Before that point is reached, VAR deserves more credit than it gets. It makes for a sport that is quite more accurate, while still letting fans feel wronged and argue and downplay the successes of your friends’ teams as being based only on a corrupt, conspiratorial system. Which is half of the fun of watching the Prem in the first place."
+      }
+    ]
+  }
+};
+
+  function buildSportsReader(id) {
+    const data = SPORTS_ARTICLES[id];
+    const root = el("div", "sports-site sports-site--" + data.theme);
+
+    const bar = el("header", "sports-site__bar");
+    const back = el("button", "sports-site__back", "← Fall 2026");
+    back.type = "button";
+    back.addEventListener("click", leaveNews);
+
+    const mast = el("div", "sports-site__mast");
+    mast.appendChild(el("span", "sports-site__mast-dot"));
+    mast.appendChild(document.createTextNode(data.desk));
+
+    const metaRight = el("span", "sports-site__meta-right", data.readTime + " · GPUB 5001");
+    bar.append(back, mast, metaRight);
+    root.appendChild(bar);
+
+    const article = el("article", "sports-article");
+
+    const hero = el("header", "sports-hero");
+    hero.appendChild(el("p", "sports-hero__kicker", data.kicker));
+    hero.appendChild(el("h1", "sports-hero__hed", data.headline));
+    hero.appendChild(el("p", "sports-hero__dek", data.dek));
+
+    const byline = el("div", "sports-byline");
+    byline.appendChild(el("span", "sports-byline__author", "By " + data.author));
+    byline.appendChild(el("span", "sports-byline__details", data.course + " · " + data.readTime));
+    hero.appendChild(byline);
+    article.appendChild(hero);
+
+    const heroFig = el("figure", "sports-hero-fig");
+    const heroImg = document.createElement("img");
+    heroImg.src = data.hero.src;
+    heroImg.alt = data.hero.alt;
+    const heroCap = document.createElement("figcaption");
+    heroCap.appendChild(el("span", "", data.hero.caption));
+    heroCap.appendChild(el("span", "sports-fig-credit", data.hero.credit));
+    heroFig.append(heroImg, heroCap);
+    article.appendChild(heroFig);
+
+    const body = el("div", "sports-body");
+    let firstParaDone = false;
+    data.blocks.forEach((b) => {
+      if (b.type === "p") {
+        const p = el("p", !firstParaDone ? "sports-lede" : "", b.text);
+        firstParaDone = true;
+        body.appendChild(p);
+      } else if (b.type === "subhed") {
+        body.appendChild(el("h2", "sports-subhed", b.text));
+      } else if (b.type === "divider") {
+        const d = el("div", "sports-divider", "•••");
+        d.setAttribute("aria-hidden", "true");
+        body.appendChild(d);
+      } else if (b.type === "quote") {
+        const q = el("blockquote", "sports-pullquote", b.text);
+        body.appendChild(q);
+      } else if (b.type === "figure") {
+        const fig = el("figure", "sports-inline-fig");
+        const im = document.createElement("img");
+        im.src = b.src;
+        im.alt = b.alt;
+        im.loading = "lazy";
+        const cap = document.createElement("figcaption");
+        cap.appendChild(el("span", "", b.caption));
+        cap.appendChild(el("span", "sports-fig-credit", b.credit));
+        fig.append(im, cap);
+        body.appendChild(fig);
+      }
+    });
+    article.appendChild(body);
+
+    const colophon = el("footer", "sports-colophon");
+    colophon.appendChild(el("span", "", "GPUB 5001 · Contemporary Publishing & Critical Journalism · Fall 2026"));
+    const backBottom = el("button", "sports-colophon__back", "← Back to Fall 2026");
+    backBottom.type = "button";
+    backBottom.addEventListener("click", leaveNews);
+    colophon.appendChild(backBottom);
+    article.appendChild(colophon);
+
+    root.appendChild(article);
+    return root;
+  }
+
   function openGallery(id, fromHistory) {
     const gallery = galleries[id];
     if (!gallery) return;
@@ -333,12 +707,23 @@
     }
     lightbox.setAttribute("aria-label", gallery.title);
     stage.innerHTML = "";
-    lightbox.classList.remove("lightbox--type");
+    lightbox.classList.remove("lightbox--type", "lightbox--sports");
     if (id === "nyra") {
       lightbox.classList.add("lightbox--type");
       bar.hidden = true;
       stage.className = "lightbox__stage nyra-stage";
       stage.appendChild(buildNewsReader());
+      stage.scrollTop = 0;
+      showDialog();
+      lightbox.scrollTop = 0;
+      if (!fromHistory) pushModalState({ modal: true, gallery: id }, "#" + id);
+      return;
+    }
+    if (id === "cpcj-opinion" || id === "cpcj-var") {
+      lightbox.classList.add("lightbox--type", "lightbox--sports");
+      bar.hidden = true;
+      stage.className = "lightbox__stage nyra-stage";
+      stage.appendChild(buildSportsReader(id));
       stage.scrollTop = 0;
       showDialog();
       lightbox.scrollTop = 0;
@@ -369,7 +754,15 @@
         if (item.prompt) {
           const overlay = document.createElement("div");
           overlay.className = "prompt-overlay";
-          overlay.textContent = item.prompt;
+          const parts = item.prompt.split(" — ");
+          const num = (item.caption || "").split(" · ")[0] || "";
+          if (num) {
+            overlay.appendChild(el("span", "prompt-overlay__kicker", "Prompt " + num));
+          }
+          overlay.appendChild(el("span", "prompt-overlay__title", parts[0]));
+          if (parts[1]) {
+            overlay.appendChild(el("span", "prompt-overlay__sub", parts[1]));
+          }
           fig.appendChild(overlay);
           fig.setAttribute("aria-label", (item.caption || "") + ". " + item.prompt);
         }
