@@ -221,7 +221,7 @@ a { color: inherit; }
   justify-content: space-between;
   align-items: baseline;
   gap: 16px;
-  padding: 22px 28px 16px;
+  padding: 22px 128px 16px 28px;
   background: #ffffff;
   border-bottom: 1px solid #eeeeee;
 }
