@@ -3,217 +3,196 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vishad Raj Onta — CPCJ coursework Fall '26</title>
-  <meta name="description" content="Vishad Raj Onta, CPCJ coursework, Fall 2026.">
+  <title>Fall '26 Coursework — Vishad Raj Onta</title>
+  <meta name="description" content="Fall '26 coursework by Vishad Raj Onta.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23111'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="page">
 
     <header class="masthead">
-      <h1>Vishad Raj Onta</h1>
-      <p>CPCJ coursework Fall '26</p>
+      <h1>Fall '26 Coursework</h1>
+      <p>Vishad Raj Onta</p>
     </header>
 
     <main>
+      <div class="filters" role="group" aria-label="Filter by class">
+        <span class="filters__label">Sort by:</span>
+        <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter" type="button" data-filter="design" aria-pressed="false">Design</button>
+        <button class="filter" type="button" data-filter="web" aria-pressed="false">Web</button>
+        <button class="filter" type="button" data-filter="cpcj" aria-pressed="false">CPCJ</button>
+      </div>
+      <p class="visually-hidden" id="filter-status" aria-live="polite"></p>
 
-      <!-- GPUB 5002 -->
-      <section class="course" aria-labelledby="gpub5002">
-        <div class="course__head">
-          <h2 id="gpub5002">Design and the Future of Publishing</h2>
-          <p class="course__code">GPUB 5002</p>
-        </div>
+      <div class="grid" id="grid">
 
-        <article class="project">
-          <div class="project__head">
-            <h3>Scanner studies</h3>
-          </div>
-          <div class="gallery gallery--scans">
-            <figure>
-              <img src="assets/scan-lid-on.jpg" width="1400" height="1750" alt="Scan of a magenta toy car on a green scanner bed.">
-            </figure>
-            <figure>
-              <img src="assets/scan-object-plus.jpg" width="1400" height="1750" alt="Scan of a pink car silhouette over a dark, distorted city map.">
-            </figure>
+        <!-- DESIGN · GPUB 5002 -->
+        <article class="card" data-course="design">
+          <div class="card__meta"><span>GPUB 5002 · Design</span><span>Scan</span></div>
+          <button class="card__media card__media--portrait" type="button" data-full="assets/scan-lid-on.jpg" data-type="image" data-caption="Scanner Study 01" aria-label="View Scanner Study 01 full size">
+            <img src="assets/scan-lid-on.jpg" width="1400" height="1750" alt="Scan of a magenta toy car on a green scanner bed.">
+          </button>
+          <h2 class="card__title">Scanner Study 01</h2>
+          <div class="card__foot"><span>Flatbed scan</span></div>
+        </article>
+
+        <article class="card" data-course="design">
+          <div class="card__meta"><span>GPUB 5002 · Design</span><span>Scan</span></div>
+          <button class="card__media card__media--portrait" type="button" data-full="assets/scan-object-plus.jpg" data-type="image" data-caption="Scanner Study 02" aria-label="View Scanner Study 02 full size">
+            <img src="assets/scan-object-plus.jpg" width="1400" height="1750" alt="Scan of a pink car silhouette over a dark, distorted city map.">
+          </button>
+          <h2 class="card__title">Scanner Study 02</h2>
+          <div class="card__foot"><span>Flatbed scan</span></div>
+        </article>
+
+        <article class="card" data-course="design">
+          <div class="card__meta"><span>GPUB 5002 · Design</span><span>P1</span></div>
+          <button class="card__media" type="button" data-full="assets/screensaver-loop.mp4" data-type="video" data-poster="assets/screensaver-poster.jpg" data-caption="Archive Screensaver" aria-label="View Archive Screensaver full size">
+            <video src="assets/screensaver-loop.mp4" poster="assets/screensaver-poster.jpg" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-label="Archive Screensaver loop: circles moving along a vertical dotted axis."></video>
+          </button>
+          <h2 class="card__title">Archive Screensaver</h2>
+          <div class="card__foot">
+            <button class="foot-btn" type="button" data-full="assets/screensaver-concepts.jpg" data-type="image" data-caption="Archive Screensaver — concepts board">Concepts board</button>
+            <span>Figma</span>
           </div>
         </article>
 
-        <article class="project">
-          <div class="project__head">
-            <h3>Archive Screensaver</h3>
-            <p class="project__label">P1</p>
-          </div>
-          <div class="gallery">
-            <figure class="figure--video">
-              <video src="assets/screensaver-loop.mp4" poster="assets/screensaver-poster.jpg" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-label="Archive Screensaver loop: circles moving along a vertical dotted axis."></video>
-            </figure>
-            <figure>
-              <img src="assets/screensaver-concepts.jpg" width="2200" height="1673" alt="Presentation board: source pages from Baseline, notes, and three screensaver concepts titled Drifting circles, Horizon, and Decay." loading="lazy">
-            </figure>
+        <article class="card" data-course="design">
+          <div class="card__meta"><span>GPUB 5002 · Design</span><span>Type</span></div>
+          <button class="card__media" type="button" data-full="assets/nyra-type.jpg" data-type="image" data-caption="NYRA Type Activity" aria-label="View NYRA Type Activity full size">
+            <img src="assets/nyra-type.jpg" width="1024" height="950" alt="Side-by-side comparison of the original NYRA page and the typographic reset." loading="lazy">
+          </button>
+          <h2 class="card__title">NYRA Type Activity</h2>
+          <div class="card__foot"><span>Original / reset</span></div>
+        </article>
+
+        <article class="card" data-course="design">
+          <div class="card__meta"><span>GPUB 5002 · Design</span><span>Type</span></div>
+          <button class="card__media" type="button" data-full="assets/type-voices.jpg" data-type="image" data-caption="Type Voices in Figma" aria-label="View Type Voices in Figma full size">
+            <img src="assets/type-voices.jpg" width="1024" height="752" alt="Three large type treatments of the same quote above a row of six smaller variations." loading="lazy">
+          </button>
+          <h2 class="card__title">Type Voices in Figma</h2>
+          <div class="card__foot"><span>Figma</span></div>
+        </article>
+
+        <article class="card" data-course="design">
+          <div class="card__meta"><span>GPUB 5002 · Design</span><span>P3</span></div>
+          <button class="card__media" type="button" data-full="assets/quotemachine.jpg" data-type="image" data-caption="quote un-quote" aria-label="View quote un-quote full size">
+            <img src="assets/quotemachine.jpg" width="1200" height="750" alt="quote un-quote interface with instructions, a YouTube link field, and caption styling controls." loading="lazy">
+          </button>
+          <h2 class="card__title">quote un-quote</h2>
+          <div class="card__foot">
+            <a href="https://vishadrajonta.github.io/quotemachine/" target="_blank" rel="noopener">Live site</a>
+            <a href="https://github.com/vishadrajonta/quotemachine" target="_blank" rel="noopener">Code</a>
           </div>
         </article>
 
-        <article class="project">
-          <div class="project__head">
-            <h3>NYRA Type Activity</h3>
-          </div>
-          <div class="gallery">
-            <figure>
-              <img src="assets/nyra-type.jpg" width="1024" height="950" alt="Side-by-side comparison of the original NYRA page and the typographic reset." loading="lazy">
-            </figure>
-          </div>
-        </article>
-
-        <article class="project">
-          <div class="project__head">
-            <h3>Type Voices in Figma</h3>
-          </div>
-          <div class="gallery">
-            <figure>
-              <img src="assets/type-voices.jpg" width="1024" height="752" alt="Three large type treatments of the same quote above a row of six smaller variations." loading="lazy">
-            </figure>
-          </div>
-        </article>
-
-        <article class="project">
-          <div class="project__head">
-            <h3>quote un-quote</h3>
-            <p class="project__label">P3 · Human Publishing Machine</p>
-            <p class="project__links">
-              <a href="https://vishadrajonta.github.io/quotemachine/" target="_blank" rel="noopener">Live site</a>
-              <a href="https://github.com/vishadrajonta/quotemachine" target="_blank" rel="noopener">Code</a>
-            </p>
-          </div>
-          <div class="gallery">
-            <figure>
-              <img src="assets/quotemachine.jpg" width="1200" height="750" alt="quote un-quote interface with instructions, a YouTube link field, and caption styling controls." loading="lazy">
-            </figure>
-          </div>
-        </article>
-
-        <div class="project project--list">
-          <div class="project__head">
-            <h3 class="project__label-heading">Other assignments</h3>
-          </div>
-          <ul class="plain-list">
+        <article class="card card--text" data-course="design">
+          <div class="card__meta"><span>GPUB 5002 · Design</span><span>Assignments</span></div>
+          <ul class="card__list">
             <li>Hello World GIF</li>
             <li>Gestalt Explorations</li>
             <li>P2 — Haunted Interface</li>
             <li>Reading journal</li>
           </ul>
-        </div>
-      </section>
+          <h2 class="card__title">Other Assignments</h2>
+          <div class="card__foot"><span>GPUB 5002</span></div>
+        </article>
 
-      <!-- GPUB 5001 -->
-      <section class="course" aria-labelledby="gpub5001">
-        <div class="course__head">
-          <h2 id="gpub5001">Creative Publishing &amp; Critical Journalism</h2>
-          <p class="course__code">GPUB 5001</p>
-        </div>
-
-        <ul class="plain-list plain-list--titles">
-          <li>If You Ain't Cheating, You Ain't Tryin <span>Opinion piece</span></li>
-          <li>Is VAR Perfect? <span>Final assignment</span></li>
-        </ul>
-      </section>
-
-      <!-- PSAM 5505 -->
-      <section class="course" aria-labelledby="psam5505">
-        <div class="course__head">
-          <h2 id="psam5505">Web Advanced: JavaScript APIs</h2>
-          <p class="course__code">PSAM 5505</p>
-        </div>
-
-        <article class="project">
-          <div class="project__head">
-            <h3>Im-prompt-u</h3>
-            <p class="project__label">Final project</p>
-            <p class="project__links">
-              <a href="https://im-prompt-u-psi.vercel.app/" target="_blank" rel="noopener">Live site</a>
-              <a href="https://github.com/vishadrajonta/im-prompt-u" target="_blank" rel="noopener">Code</a>
-            </p>
-          </div>
-          <div class="gallery">
-            <figure>
-              <img src="assets/impromptu.jpg" width="1200" height="750" alt="Im-prompt-u: a dark page with a prompt box and Standard, Pro, and Rage Prompt tiers." loading="lazy">
-            </figure>
+        <!-- WEB · PSAM 5505 -->
+        <article class="card" data-course="web">
+          <div class="card__meta"><span>PSAM 5505 · Web</span><span>Final</span></div>
+          <button class="card__media" type="button" data-full="assets/impromptu.jpg" data-type="image" data-caption="Im-prompt-u" aria-label="View Im-prompt-u full size">
+            <img src="assets/impromptu.jpg" width="1200" height="750" alt="Im-prompt-u: a dark page with a prompt box and Standard, Pro, and Rage Prompt tiers." loading="lazy">
+          </button>
+          <h2 class="card__title">Im-prompt-u</h2>
+          <div class="card__foot">
+            <a href="https://im-prompt-u-psi.vercel.app/" target="_blank" rel="noopener">Live site</a>
+            <a href="https://github.com/vishadrajonta/im-prompt-u" target="_blank" rel="noopener">Code</a>
           </div>
         </article>
 
-        <article class="project">
-          <div class="project__head">
-            <h3>Morphy v2</h3>
-            <p class="project__links">
-              <a href="https://vishadrajonta.github.io/morphy-v2/" target="_blank" rel="noopener">Live site</a>
-              <a href="https://github.com/vishadrajonta/morphy-v2" target="_blank" rel="noopener">Code</a>
-              <a href="https://vishadrajonta.github.io/morphy/" target="_blank" rel="noopener">First version</a>
-            </p>
-          </div>
-          <div class="gallery">
-            <figure>
-              <img src="assets/morphy-v2.jpg" width="1200" height="750" alt="Morphy v2: a chess openings chat with suggestion chips and a wishlist panel." loading="lazy">
-            </figure>
+        <article class="card" data-course="web">
+          <div class="card__meta"><span>PSAM 5505 · Web</span><span>Chess</span></div>
+          <button class="card__media" type="button" data-full="assets/morphy-v2.jpg" data-type="image" data-caption="Morphy v2" aria-label="View Morphy v2 full size">
+            <img src="assets/morphy-v2.jpg" width="1200" height="750" alt="Morphy v2: a chess openings chat with suggestion chips and a wishlist panel." loading="lazy">
+          </button>
+          <h2 class="card__title">Morphy v2</h2>
+          <div class="card__foot">
+            <a href="https://vishadrajonta.github.io/morphy-v2/" target="_blank" rel="noopener">Live site</a>
+            <a href="https://github.com/vishadrajonta/morphy-v2" target="_blank" rel="noopener">Code</a>
+            <a href="https://vishadrajonta.github.io/morphy/" target="_blank" rel="noopener">First version</a>
           </div>
         </article>
 
-        <article class="project">
-          <div class="project__head">
-            <h3>X Bookmarks</h3>
-            <p class="project__label">Midterm</p>
-            <p class="project__links">
-              <a href="https://github.com/vishadrajonta/x-bookmarks" target="_blank" rel="noopener">Code</a>
-            </p>
-          </div>
-          <div class="gallery">
-            <figure>
-              <img src="assets/x-bookmarks.jpg" width="1200" height="750" alt="X Bookmarks: a dark interface with folders on the left and a bookmark search field." loading="lazy">
-            </figure>
+        <article class="card" data-course="web">
+          <div class="card__meta"><span>PSAM 5505 · Web</span><span>Midterm</span></div>
+          <button class="card__media" type="button" data-full="assets/x-bookmarks.jpg" data-type="image" data-caption="X Bookmarks" aria-label="View X Bookmarks full size">
+            <img src="assets/x-bookmarks.jpg" width="1200" height="750" alt="X Bookmarks: a dark interface with folders on the left and a bookmark search field." loading="lazy">
+          </button>
+          <h2 class="card__title">X Bookmarks</h2>
+          <div class="card__foot">
+            <a href="https://github.com/vishadrajonta/x-bookmarks" target="_blank" rel="noopener">Code</a>
           </div>
         </article>
 
-        <div class="project project--list">
-          <div class="project__head">
-            <h3 class="project__label-heading">Class exercises</h3>
-          </div>
-          <ul class="plain-list">
-            <li>Class 1 — Create a Decision Tree</li>
-            <li>Class 2 — Simple JavaScript exercises</li>
-            <li>Class 3 — Creating flexible functions</li>
+        <article class="card card--text" data-course="web">
+          <div class="card__meta"><span>PSAM 5505 · Web</span><span>Exercises</span></div>
+          <ul class="card__list">
+            <li>Class 1 — Decision Tree</li>
+            <li>Class 2 — JavaScript exercises</li>
+            <li>Class 3 — Flexible functions</li>
             <li>Class 4 — Simple “AI” chatbot</li>
-            <li>Class 6 — Form-driven “AI” chatbot</li>
+            <li>Class 6 — Form-driven chatbot</li>
             <li>Class 10 — Vertical bar chart</li>
           </ul>
-        </div>
-      </section>
+          <h2 class="card__title">Class Exercises</h2>
+          <div class="card__foot"><span>PSAM 5505</span></div>
+        </article>
 
-      <!-- Other -->
-      <section class="course" aria-labelledby="other">
-        <div class="course__head">
-          <h2 id="other">Other school project</h2>
-          <p class="course__code">November 2026</p>
-        </div>
+        <!-- CPCJ · GPUB 5001 -->
+        <article class="card card--text" data-course="cpcj">
+          <div class="card__meta"><span>GPUB 5001 · CPCJ</span><span>Opinion</span></div>
+          <p class="card__headline">If You Ain't Cheating, You Ain't Tryin</p>
+          <h2 class="card__title">Opinion Piece</h2>
+          <div class="card__foot"><span>GPUB 5001</span></div>
+        </article>
 
-        <article class="project">
-          <div class="project__head">
-            <h3>NYC.exe</h3>
-            <p class="project__links">
-              <a href="https://vishadrajonta.github.io/nyclip/" target="_blank" rel="noopener">Live site</a>
-              <a href="https://github.com/vishadrajonta/nyclip" target="_blank" rel="noopener">Code</a>
-            </p>
-          </div>
-          <div class="gallery">
-            <figure>
-              <img src="assets/nyc-exe.jpg" width="1200" height="750" alt="NYC.exe: an early-2000s style games page with a skyline and subway-line navigation." loading="lazy">
-            </figure>
+        <article class="card card--text" data-course="cpcj">
+          <div class="card__meta"><span>GPUB 5001 · CPCJ</span><span>Final</span></div>
+          <p class="card__headline">Is VAR Perfect?</p>
+          <h2 class="card__title">Final Assignment</h2>
+          <div class="card__foot"><span>GPUB 5001</span></div>
+        </article>
+
+        <!-- OTHER -->
+        <article class="card" data-course="other">
+          <div class="card__meta"><span>School project</span><span>Nov 2026</span></div>
+          <button class="card__media" type="button" data-full="assets/nyc-exe.jpg" data-type="image" data-caption="NYC.exe" aria-label="View NYC.exe full size">
+            <img src="assets/nyc-exe.jpg" width="1200" height="750" alt="NYC.exe: an early-2000s style games page with a skyline and subway-line navigation." loading="lazy">
+          </button>
+          <h2 class="card__title">NYC.exe</h2>
+          <div class="card__foot">
+            <a href="https://vishadrajonta.github.io/nyclip/" target="_blank" rel="noopener">Live site</a>
+            <a href="https://github.com/vishadrajonta/nyclip" target="_blank" rel="noopener">Code</a>
           </div>
         </article>
-      </section>
 
+      </div>
     </main>
   </div>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Full-size view">
+    <button class="lightbox__close" type="button" aria-label="Close">Close ✕</button>
+    <div class="lightbox__stage" id="lightbox-stage"></div>
+    <p class="lightbox__caption" id="lightbox-caption"></p>
+  </dialog>
+
+  <script src="script.js"></script>
 </body>
 </html>
