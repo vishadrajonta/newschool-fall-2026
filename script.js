@@ -13,7 +13,7 @@
       ],
     },
     gestalt: {
-      title: "Gestalt Explorations",
+      title: "Photoshop Exercise",
       items: [
         { type: "image", src: "assets/gestalt-01-family.jpg", caption: "01 · Family", alt: "Gestalt exploration: a family of yellow skulls on a red field." },
         { type: "image", src: "assets/gestalt-02-pattern.jpg", caption: "02 · Pattern", alt: "Gestalt exploration: a repeated pattern of yellow skulls on red." },
@@ -53,7 +53,6 @@
       items: [
         { type: "image", src: "assets/quote-slide-title.jpg", caption: "Title slide", alt: "quote un-quote title slide." },
         { type: "image", src: "assets/quote-slide-process.jpg", caption: "Process slide", alt: "quote un-quote process slide." },
-        { type: "image", src: "assets/quotemachine.jpg", caption: "Interface", alt: "quote un-quote interface." },
       ],
     },
   };
