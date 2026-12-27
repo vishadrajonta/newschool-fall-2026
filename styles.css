@@ -440,7 +440,7 @@ body { font-size: 13px; }
   object-fit: cover;
   object-position: top center;
 }
-[data-caption="X Bookmarks"] img {
+.card__media--x img {
   object-position: left top;
 }
 
@@ -474,4 +474,18 @@ body { font-size: 13px; }
 .scan-sheet--two {
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+
+/* v10: website tiles open the live site */
+a.card__media {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+.card--site { cursor: pointer; }
+.card--site .card__media { cursor: pointer; }
+[data-course="cpcj"] .card__media img {
+  object-fit: cover;
+  object-position: center;
 }

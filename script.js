@@ -202,6 +202,16 @@
     closingFromPopstate = false;
   }
 
+
+  document.querySelectorAll(".card--site").forEach((card) => {
+    card.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      const url = card.dataset.site;
+      if (!url) return;
+      window.open(url, "_blank", "noopener");
+    });
+  });
+
   document.querySelectorAll("[data-full]").forEach((el) => {
     el.addEventListener("click", (e) => {
       e.stopPropagation();

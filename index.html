@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <div class="page">
@@ -125,11 +125,11 @@
         
 
         <!-- WEB · PSAM 5505 -->
-        <article class="card" data-course="web">
+        <article class="card card--site" data-course="web" data-site="https://im-prompt-u-psi.vercel.app/">
           <div class="card__meta"><span>PSAM 5505 · Web</span><span>Final</span></div>
-          <button class="card__media" type="button" data-full="assets/impromptu-cover.jpg" data-type="image" data-caption="Im-prompt-u" aria-label="View Im-prompt-u full size">
-            <img src="assets/impromptu-cover.jpg" width="2200" height="2750" alt="Im-prompt-u: a dark page with a prompt box and Standard, Pro, and Rage Prompt tiers." loading="lazy">
-          </button>
+          <a class="card__media" href="https://im-prompt-u-psi.vercel.app/" target="_blank" rel="noopener" aria-label="Open Im-prompt-u live site">
+            <img src="assets/impromptu-cover.jpg" width="1200" height="1500" alt="Im-prompt-u: a dark page with a prompt box and Standard, Pro, and Rage Prompt modes." loading="lazy">
+          </a>
           <h2 class="card__title">Im-prompt-u</h2>
           <p class="card__desc">Paste a rough prompt and get a clearer one back, with Standard, Pro, and Rage Prompt modes.</p>
           <div class="card__foot">
@@ -138,11 +138,11 @@
           </div>
         </article>
 
-        <article class="card" data-course="web">
+        <article class="card card--site" data-course="web" data-site="https://vishadrajonta.github.io/morphy-v2/">
           <div class="card__meta"><span>PSAM 5505 · Web</span><span>Chess</span></div>
-          <button class="card__media" type="button" data-full="assets/morphy-cover.jpg" data-type="image" data-caption="Morphy v2" aria-label="View Morphy v2 full size">
-            <img src="assets/morphy-cover.jpg" width="2200" height="2750" alt="Morphy v2: a chess openings chat with suggestion chips and a wishlist panel." loading="lazy">
-          </button>
+          <a class="card__media" href="https://vishadrajonta.github.io/morphy-v2/" target="_blank" rel="noopener" aria-label="Open Morphy v2 live site">
+            <img src="assets/morphy-cover.jpg" width="1200" height="1500" alt="Morphy v2: a chess openings chat answering Sicilian Defense with a move card." loading="lazy">
+          </a>
           <h2 class="card__title">Morphy v2</h2>
           <p class="card__desc">A chess-openings chatbot with move cards, follow-up questions, and a wishlist.</p>
           <div class="card__foot">
@@ -152,11 +152,11 @@
           </div>
         </article>
 
-        <article class="card" data-course="web">
+        <article class="card card--site" data-course="web" data-site="https://github.com/vishadrajonta/x-bookmarks">
           <div class="card__meta"><span>PSAM 5505 · Web</span><span>Midterm</span></div>
-          <button class="card__media" type="button" data-full="assets/x-bookmarks.jpg" data-type="image" data-caption="X Bookmarks" aria-label="View X Bookmarks full size">
+          <a class="card__media card__media--x" href="https://github.com/vishadrajonta/x-bookmarks" target="_blank" rel="noopener" aria-label="Open X Bookmarks on GitHub">
             <img src="assets/x-bookmarks.jpg" width="1200" height="750" alt="X Bookmarks: a dark interface with folders on the left and a bookmark search field." loading="lazy">
-          </button>
+          </a>
           <h2 class="card__title">X Bookmarks</h2>
           <p class="card__desc">Search and organize X bookmarks through a Node server that signs in with OAuth 2.0.</p>
           <div class="card__foot">
@@ -167,28 +167,32 @@
         
 
         <!-- CPCJ · GPUB 5001 -->
-        <article class="card card--text" data-course="cpcj">
+        <article class="card" data-course="cpcj">
           <div class="card__meta"><span>GPUB 5001 · CPCJ</span><span>Opinion</span></div>
-          <p class="card__headline">If You Ain't Cheating, You Ain't Tryin</p>
+          <button class="card__media" type="button" data-full="assets/cpcj-opinion-cover.jpg" data-type="image" data-caption="Opinion Piece" aria-label="View Opinion Piece cover full size">
+            <img src="assets/cpcj-opinion-cover.jpg" width="864" height="1152" alt="Editorial cover: coins stacked on an ink-drawn soccer pitch beside red and yellow referee cards." loading="lazy">
+          </button>
           <h2 class="card__title">Opinion Piece</h2>
           <p class="card__desc">Opinion piece on Manchester City’s guilty verdict, arguing Financial Fair Play should be scrapped.</p>
           <div class="card__foot"><span>GPUB 5001</span></div>
         </article>
 
-        <article class="card card--text" data-course="cpcj">
+        <article class="card" data-course="cpcj">
           <div class="card__meta"><span>GPUB 5001 · CPCJ</span><span>Final</span></div>
-          <p class="card__headline">Is VAR Perfect?</p>
+          <button class="card__media" type="button" data-full="assets/cpcj-var-cover.jpg" data-type="image" data-caption="Final Assignment" aria-label="View Final Assignment cover full size">
+            <img src="assets/cpcj-var-cover.jpg" width="864" height="1152" alt="Editorial cover: a magnifying glass over an ink-drawn offside line, with a tiny player and ball." loading="lazy">
+          </button>
           <h2 class="card__title">Final Assignment</h2>
           <p class="card__desc">Final piece on VAR in the Premier League, set against an unusual season.</p>
           <div class="card__foot"><span>GPUB 5001</span></div>
         </article>
 
         <!-- OTHER -->
-        <article class="card" data-course="other">
+        <article class="card card--site" data-course="other" data-site="https://vishadrajonta.github.io/nyclip/">
           <div class="card__meta"><span>School project</span><span>Nov 2026</span></div>
-          <button class="card__media" type="button" data-full="assets/nyc-exe.jpg" data-type="image" data-caption="NYC.exe" aria-label="View NYC.exe full size">
+          <a class="card__media" href="https://vishadrajonta.github.io/nyclip/" target="_blank" rel="noopener" aria-label="Open NYC.exe live site">
             <img src="assets/nyc-exe.jpg" width="1200" height="750" alt="NYC.exe: an early-2000s style games page with a skyline and subway-line navigation." loading="lazy">
-          </button>
+          </a>
           <h2 class="card__title">NYC.exe</h2>
           <p class="card__desc">A games site about everyday New York, styled like an early-2000s web page.</p>
           <div class="card__foot">
@@ -212,6 +216,6 @@
     <p class="lightbox__caption" id="lightbox-caption"></p>
   </dialog>
 
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>
