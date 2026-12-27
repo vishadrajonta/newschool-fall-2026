@@ -302,3 +302,16 @@ a { color: inherit; }
   .scan-sheet { transition: none; }
 }
 
+
+/* Gestalt Explorations hover contact sheet: 4 x 2 */
+[data-gallery="gestalt"] .card__media--portrait { position: relative; }
+.scan-sheet--gestalt {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px;
+}
+[data-gallery="gestalt"]:hover .scan-sheet,
+[data-gallery="gestalt"]:focus-visible .scan-sheet {
+  opacity: 1;
+}

@@ -12,6 +12,19 @@
         { type: "image", src: "assets/scan-04-object-motion.jpg", caption: "04 · Object + motion", alt: "Scan of a magenta car stretched by motion across a black scanner bed." },
       ],
     },
+    gestalt: {
+      title: "Gestalt Explorations",
+      items: [
+        { type: "image", src: "assets/gestalt-01-family.jpg", caption: "01 · Family", alt: "Gestalt exploration: a family of yellow skulls on a red field." },
+        { type: "image", src: "assets/gestalt-02-pattern.jpg", caption: "02 · Pattern", alt: "Gestalt exploration: a repeated pattern of yellow skulls on red." },
+        { type: "image", src: "assets/gestalt-03-break-pattern.jpg", caption: "03 · Break a pattern", alt: "Gestalt exploration: a grid of yellow skulls with the pattern broken." },
+        { type: "image", src: "assets/gestalt-04-two-shapes.jpg", caption: "04 · Two shapes talk", alt: "Gestalt exploration: two yellow skull shapes on a red field." },
+        { type: "image", src: "assets/gestalt-05-obstruct.jpg", caption: "05 · Obstruct", alt: "Gestalt exploration: a yellow skull obstructed by vertical bars." },
+        { type: "image", src: "assets/gestalt-06-make-room.jpg", caption: "06 · Make room", alt: "Gestalt exploration: a small yellow skull with negative space around it." },
+        { type: "image", src: "assets/gestalt-07-draw-something.jpg", caption: "07 · Draw something", alt: "Gestalt exploration: a yellow skull with blue drawn lines." },
+        { type: "image", src: "assets/gestalt-08-wildcard.jpg", caption: "08 · Wildcard", alt: "Gestalt exploration: a blue field with a pink outlined skull and the words feeling blue." },
+      ],
+    },
     screensaver: {
       title: "Archive Screensaver",
       items: [
