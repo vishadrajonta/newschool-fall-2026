@@ -32,34 +32,24 @@
       <div class="grid" id="grid">
 
         <!-- DESIGN · GPUB 5002 -->
-        <article class="card" data-course="design">
-          <div class="card__meta"><span>GPUB 5002 · Design</span><span>Scan</span></div>
-          <button class="card__media card__media--portrait" type="button" data-full="assets/scan-lid-on.jpg" data-type="image" data-caption="Scanner Study 01" aria-label="View Scanner Study 01 full size">
-            <img src="assets/scan-lid-on.jpg" width="1400" height="1750" alt="Scan of a magenta toy car on a green scanner bed.">
-          </button>
-          <h2 class="card__title">Scanner Study 01</h2>
-          <div class="card__foot"><span>Flatbed scan</span></div>
-        </article>
-
-        <article class="card" data-course="design">
-          <div class="card__meta"><span>GPUB 5002 · Design</span><span>Scan</span></div>
-          <button class="card__media card__media--portrait" type="button" data-full="assets/scan-object-plus.jpg" data-type="image" data-caption="Scanner Study 02" aria-label="View Scanner Study 02 full size">
-            <img src="assets/scan-object-plus.jpg" width="1400" height="1750" alt="Scan of a pink car silhouette over a dark, distorted city map.">
-          </button>
-          <h2 class="card__title">Scanner Study 02</h2>
-          <div class="card__foot"><span>Flatbed scan</span></div>
-        </article>
-
-        <article class="card" data-course="design">
-          <div class="card__meta"><span>GPUB 5002 · Design</span><span>P1</span></div>
-          <button class="card__media" type="button" data-full="assets/screensaver-loop.mp4" data-type="video" data-poster="assets/screensaver-poster.jpg" data-caption="Archive Screensaver" aria-label="View Archive Screensaver full size">
-            <video src="assets/screensaver-loop.mp4" poster="assets/screensaver-poster.jpg" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-label="Archive Screensaver loop: circles moving along a vertical dotted axis."></video>
-          </button>
-          <h2 class="card__title">Archive Screensaver</h2>
-          <div class="card__foot">
-            <button class="foot-btn" type="button" data-full="assets/screensaver-concepts.jpg" data-type="image" data-caption="Archive Screensaver — concepts board">Concepts board</button>
-            <span>Figma</span>
+        <article class="card card--gallery" data-course="design" data-gallery="scanner" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Scanner Studies">
+          <div class="card__meta"><span>GPUB 5002 · Design</span><span data-gallery-count>7 works</span></div>
+          <div class="card__media card__media--portrait">
+            <img src="assets/scan-01-lid-on.jpg" width="2000" height="2500" alt="Scan of a magenta toy car on a green scanner bed.">
           </div>
+          <h2 class="card__title">Scanner Studies</h2>
+          <div class="card__foot"><span>Flatbed scans</span></div>
+        </article>
+
+        
+
+        <article class="card card--gallery" data-course="design" data-gallery="screensaver" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Open Archive Screensaver">
+          <div class="card__meta"><span>GPUB 5002 · Design</span><span>P1</span></div>
+          <div class="card__media">
+            <video src="assets/screensaver-loop.mp4" poster="assets/screensaver-poster.jpg" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-label="Archive Screensaver loop: circles moving along a vertical dotted axis."></video>
+          </div>
+          <h2 class="card__title">Archive Screensaver</h2>
+          <div class="card__foot"><span data-gallery-count>2 works</span><span>Figma</span></div>
         </article>
 
         <article class="card" data-course="design">
@@ -189,6 +179,10 @@
 
   <dialog class="lightbox" id="lightbox" aria-label="Full-size view">
     <button class="lightbox__close" type="button" aria-label="Close">Close ✕</button>
+    <div class="lightbox__bar" id="lightbox-bar" hidden>
+      <p class="lightbox__title" id="lightbox-title"></p>
+      <p class="lightbox__count" id="lightbox-count"></p>
+    </div>
     <div class="lightbox__stage" id="lightbox-stage"></div>
     <p class="lightbox__caption" id="lightbox-caption"></p>
   </dialog>
