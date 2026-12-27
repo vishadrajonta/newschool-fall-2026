@@ -36,7 +36,7 @@
       ],
     },
     nyra: {
-      title: "NYRA Type Activity",
+      title: "Typography",
       items: [
         { type: "image", src: "assets/nyra-type.jpg", caption: "Original / reset", alt: "Side-by-side comparison of the original NYRA page and the typographic reset." },
         { type: "image", src: "assets/nyra-version-1.jpg", caption: "Version 1 · One typeface", alt: "NYRA type activity, version 1, one typeface." },
