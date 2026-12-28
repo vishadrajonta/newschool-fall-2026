@@ -1070,7 +1070,7 @@
     "cpcj-opinion": { course: "cpcj", kicker: "GPUB 5001 · CPCJ — If you ain’t Cheating, you ain’t Trying", text: "An opinion piece for Critical Journalism examining Manchester City’s Premier League spending charges" },
     "cpcj-var": { course: "cpcj", kicker: "GPUB 5001 · CPCJ — Is VAR ... Perfect?", text: "An opinion piece for Critical Journalism evaluating seven seasons of Video Assistant Referee in the Premier League" },
   };
-  const BUFFER_MS = 1400;
+  const BUFFER_MS = 1650;
   let bufferTimer = null;
   let bufferFadeTimer = null;
   let bufferId = null;
@@ -1150,7 +1150,7 @@
       buf.remove();
       if (bufferEl === buf) bufferEl = null;
       lightbox.classList.remove("lightbox--buffer", "lightbox--buffer-out");
-    }, skipped ? 180 : 420);
+    }, skipped ? 200 : 500);
   }
 
   function cancelBuffer() {

@@ -2273,3 +2273,31 @@ a.card__media {
 .card__title {
   margin-bottom: 4px;
 }
+
+
+/* v29: Slightly slower, buttery-smooth buffer easing (1650ms hold + 480ms cross-fade) */
+.buffer {
+  animation: buffer-open 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: opacity 480ms cubic-bezier(0.4, 0, 0.2, 1), transform 480ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.buffer__kicker {
+  animation: buffer-copy-in 380ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+.buffer__center {
+  animation: buffer-copy-in 440ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+.buffer__hint {
+  animation: buffer-copy-in 380ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both;
+}
+.buffer__bar {
+  animation: buffer-fill 1650ms cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+.buffer.is-leaving {
+  opacity: 0;
+  transform: scale(1.012);
+}
+.buffer.is-leaving .buffer__center {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 360ms cubic-bezier(0.4, 0, 0.2, 1), transform 360ms cubic-bezier(0.4, 0, 0.2, 1);
+}
