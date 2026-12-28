@@ -46,7 +46,7 @@
     nyra: {
       title: "Typography",
       items: [
-        { type: "image", src: "assets/nyra-type.jpg", caption: "Original / reset", alt: "Side-by-side overview of NYRA Version 1 (one typeface) and Version 2 (three typefaces) with type notes." },
+        { type: "image", src: "assets/nyra-type.jpg", caption: "Original / reset", alt: "Side-by-side overview of NYRA Redesign 1 (one typeface) and Redesign 2 (three typefaces) with type notes." },
       ],
     },
     morphy: {
@@ -193,12 +193,12 @@
 
   const NYRA_COLOPHON = {
     v1: {
-      title: "Version 1 — One typeface",
+      title: "Redesign 1 — One typeface",
       specs: "Newsreader throughout. Masthead italic 16, lowercase. Headline regular 54/60, title case. Dek italic 21/30. Date regular 15/22. Caption italic 14/20. Body regular 19/30, 660px column, off-center left. Pull quote regular 32/42, flush left with the body. Ink #1E1C19, gray #6E685E.",
       why: "Only one plain serif font. Hierarchy comes from size and italics. This makes it easy on the brain to read. Column is aligned left and off-center, creating large and interesting unmatched margins reminiscent of a book or magazine. Keeps single lines short and easy to process. Pull-out quote aligned with title for harmony. Implicit alignment with the picture also helps visual harmony.",
     },
     v2: {
-      title: "Version 2 — Three typefaces",
+      title: "Redesign 2 — Three typefaces",
       specs: "Instrument Serif headline 150/140, display. Dek Instrument Serif 30/36. Pull quote Instrument Serif 64/66, lined up with the headline. Body Space Grotesk regular 18/30, 660px column. Labels Space Mono regular 12/18: masthead, margin notes, caption. Ink #1E1C19, gray #6E685E.",
       why: "Three typefaces, although Space Mono is barely used or visible. Serif text feels more apt for web reading. Scale of the title makes it really stand out. Instrument Serif is a familiar, authoritative font. Space Grotesk, with its quirks, is a nice contrast. Space mono is understated, typewriter-y, and stays out of the way because of the size as well. Pull out quote again connects back to the title in font and alignment.",
     },
@@ -232,8 +232,8 @@
     sw.setAttribute("role", "group");
     sw.setAttribute("aria-label", "Typographic version");
     const b0 = el("button", "is-active", "Original");
-    const b1 = el("button", "", "Version 1");
-    const b2 = el("button", "", "Version 2");
+    const b1 = el("button", "", "Redesign 1");
+    const b2 = el("button", "", "Redesign 2");
     [b0, b1, b2].forEach((b) => { b.type = "button"; });
     b0.setAttribute("aria-pressed", "true");
     b1.setAttribute("aria-pressed", "false");
