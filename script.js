@@ -1062,7 +1062,7 @@
     scanner: { course: "design", kicker: "GPUB 5002 · Design — Scanner Studies", text: "Four scanography experiments made on a flatbed scanner using a toy pink car" },
     gestalt: { course: "design", kicker: "GPUB 5002 · Design — Photoshop Exercise", text: "Eight graphic compositions created in Photoshop from a single source image, each answering a visual prompt" },
     screensaver: { course: "design", kicker: "GPUB 5002 · Design — Archive Screensaver", text: "A looping screensaver built from a 1997 typography journal found in The New School archive" },
-    nycexe: { course: "design", kicker: "GPUB 5002 · Design — NYC.exe", text: "A collection of vintage web mini-games built around everyday life in New York City" },
+    nycexe: { course: "design", kicker: "GPUB 5002 · Design — NYC.exe", text: "A collection of vintage web mini-games built around life in New York City" },
     nyra: { course: "design", kicker: "GPUB 5002 · Design — Typography", text: "Redesigns of an article published in the New York Review of Architecture" },
     quotemachine: { course: "design", kicker: "GPUB 5002 · Design — quote un-quote", text: "A web tool that turns YouTube videos into captioned picture sequences using their transcripts" },
     impromptu: { course: "web", kicker: "PSAM 5505 · Web — Im-prompt-u", text: "A web app that helps you add context and structure to rough prompts before sending them to an AI chatbot" },
