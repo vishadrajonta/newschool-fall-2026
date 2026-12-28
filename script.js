@@ -36,7 +36,7 @@
       ],
     },
     "cpcj-opinion": {
-      title: "If you ain't cheating, you ain't trying",
+      title: "If you ain't Cheating, you ain't Trying",
       items: [],
     },
     "cpcj-var": {
@@ -340,7 +340,7 @@
     "theme": "opinion",
     "desk": "Premier League · Opinion",
     "kicker": "Premier League · Opinion",
-    "headline": "If you ain't cheating, you ain't trying",
+    "headline": "If you ain't Cheating, you ain't Trying",
     "dek": "Manchester City's guilty verdict should put English football's spending rules on trial",
     "author": "Vishad Raj Onta",
     "course": "Fall 2026 · GPUB 5001 · CPCJ",
