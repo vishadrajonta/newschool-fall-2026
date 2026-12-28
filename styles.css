@@ -2118,3 +2118,16 @@ a.card__media {
     max-height: none;
   }
 }
+
+
+/* v24: GO TO SITE without arrow; clean underline on hover */
+.goto-tile__arrow { display: none; }
+.goto-tile__label {
+  text-decoration: none;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
+}
+.goto-tile:hover .goto-tile__label,
+.goto-tile:focus-visible .goto-tile__label {
+  text-decoration: underline;
+}
