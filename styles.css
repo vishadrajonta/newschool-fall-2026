@@ -2267,3 +2267,9 @@ a.card__media {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+
+/* v27: Clean minimalist tiles with only meta, visual, and title */
+.card__title {
+  margin-bottom: 4px;
+}

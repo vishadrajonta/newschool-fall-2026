@@ -471,8 +471,8 @@
   },
   "cpcj-var": {
     "theme": "var",
-    "desk": "Premier League · Analysis",
-    "kicker": "Premier League · Analysis",
+    "desk": "Premier League · Opinion",
+    "kicker": "Premier League · Opinion",
     "headline": "Is VAR ... Perfect?",
     "dek": "Ten official errors, 35 overturned calls, and why football’s most debated technology deserves more credit than it gets.",
     "author": "Vishad Raj Onta",
@@ -1068,7 +1068,7 @@
     impromptu: { course: "web", kicker: "PSAM 5505 · Web — Im-prompt-u", text: "A web app that helps you add context and structure to rough prompts before sending them to an AI chatbot" },
     morphy: { course: "web", kicker: "PSAM 5505 · Web — Morphy v2", text: "An interactive chess-openings chatbot with move cards, follow-up questions, and a study wishlist" },
     "cpcj-opinion": { course: "cpcj", kicker: "GPUB 5001 · CPCJ — If you ain’t Cheating, you ain’t Trying", text: "An opinion piece for Critical Journalism examining Manchester City’s Premier League spending charges" },
-    "cpcj-var": { course: "cpcj", kicker: "GPUB 5001 · CPCJ — Is VAR ... Perfect?", text: "A reported feature for Critical Journalism evaluating seven seasons of Video Assistant Referee in the Premier League" },
+    "cpcj-var": { course: "cpcj", kicker: "GPUB 5001 · CPCJ — Is VAR ... Perfect?", text: "An opinion piece for Critical Journalism evaluating seven seasons of Video Assistant Referee in the Premier League" },
   };
   const BUFFER_MS = 1400;
   let bufferTimer = null;
