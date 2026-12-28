@@ -57,6 +57,10 @@
       title: "NYC.exe",
       items: [],
     },
+    impromptu: {
+      title: "Im-prompt-u",
+      items: [],
+    },
     quotemachine: {
       title: "quote un-quote",
       links: [
@@ -835,6 +839,12 @@
         { label: "First version", href: "https://vishadrajonta.github.io/morphy/" },
       ],
     },
+    impromptu: {
+      href: "https://im-prompt-u-psi.vercel.app/",
+      preview: "assets/impromptu-cover.jpg?v=13",
+      alt: "Im-prompt-u: a dark page with a prompt box and Standard, Pro, and Rage Prompt modes.",
+      links: [{ label: "Code", href: "https://github.com/vishadrajonta/im-prompt-u" }],
+    },
     nycexe: {
       href: "https://vishadrajonta.github.io/nyclip/",
       preview: "assets/nyc-exe.jpg",
@@ -947,7 +957,7 @@
       if (!fromHistory) pushModalState({ modal: true, gallery: id }, "#" + id);
       return;
     }
-    if (id === "quotemachine" || id === "morphy" || id === "nycexe") {
+    if (id === "quotemachine" || id === "morphy" || id === "nycexe" || id === "impromptu") {
       lightbox.classList.add("lightbox--project");
       countEl.textContent = "";
       if (linksEl) linksEl.innerHTML = "";
@@ -1031,14 +1041,112 @@
   }
 
 
-  document.querySelectorAll(".card--site").forEach((card) => {
-    card.addEventListener("click", (e) => {
-      if (e.target.closest("a")) return;
-      const url = card.dataset.site;
-      if (!url) return;
-      window.open(url, "_blank", "noopener");
+
+  /* v25: brief assignment buffer before a project opens */
+  const BUFFERS = {
+    scanner: { course: "design", kicker: "GPUB 5002 · Design — Scanner Studies", text: "Four scanography experiments made on a flatbed scanner using a toy pink car" },
+    gestalt: { course: "design", kicker: "GPUB 5002 · Design — Photoshop Exercise", text: "Eight graphic compositions created in Photoshop from a single source image, each answering a visual prompt" },
+    screensaver: { course: "design", kicker: "GPUB 5002 · Design — Archive Screensaver", text: "A looping screensaver built from a 1997 typography journal found in The New School archive" },
+    nycexe: { course: "design", kicker: "GPUB 5002 · Design — NYC.exe", text: "A collection of vintage web mini-games built around everyday life in New York City" },
+    nyra: { course: "design", kicker: "GPUB 5002 · Design — Typography", text: "Redesigns of an article published in the New York Review of Architecture" },
+    quotemachine: { course: "design", kicker: "GPUB 5002 · Design — quote un-quote", text: "A web tool that turns YouTube videos into captioned picture sequences using their transcripts" },
+    impromptu: { course: "web", kicker: "PSAM 5505 · Web — Im-prompt-u", text: "A web app that helps you add context and structure to rough prompts before sending them to an AI chatbot" },
+    morphy: { course: "web", kicker: "PSAM 5505 · Web — Morphy v2", text: "An interactive chess-openings chatbot with move cards, follow-up questions, and a study wishlist" },
+    "cpcj-opinion": { course: "cpcj", kicker: "GPUB 5001 · CPCJ — If you ain’t Cheating, you ain’t Trying", text: "An opinion piece for Critical Journalism examining Manchester City’s Premier League spending charges" },
+    "cpcj-var": { course: "cpcj", kicker: "GPUB 5001 · CPCJ — Is VAR ... Perfect?", text: "A reported feature for Critical Journalism evaluating seven seasons of Video Assistant Referee in the Premier League" },
+  };
+  const BUFFER_MS = 1800;
+  let bufferTimer = null;
+  let bufferFadeTimer = null;
+  let bufferId = null;
+  let bufferEl = null;
+
+  function bufferActive() {
+    return bufferId !== null;
+  }
+
+  function clearBufferTimers() {
+    if (bufferTimer) { clearTimeout(bufferTimer); bufferTimer = null; }
+    if (bufferFadeTimer) { clearTimeout(bufferFadeTimer); bufferFadeTimer = null; }
+  }
+
+  function removeBuffer() {
+    clearBufferTimers();
+    bufferId = null;
+    if (bufferEl) { bufferEl.remove(); bufferEl = null; }
+    lightbox.classList.remove("lightbox--buffer", "lightbox--buffer-out");
+  }
+
+  function showBuffer(id) {
+    const info = BUFFERS[id];
+    if (!info) { openGallery(id); return; }
+    removeBuffer();
+    bufferId = id;
+    lightbox.classList.add("lightbox--gallery", "lightbox--buffer");
+    lightbox.classList.remove("lightbox--type", "lightbox--sports", "lightbox--ss", "lightbox--project");
+    bar.hidden = true;
+    caption.hidden = true;
+    stage.innerHTML = "";
+    stage.className = "lightbox__stage";
+    lightbox.setAttribute("aria-label", galleries[id].title);
+
+    const buf = document.createElement("div");
+    buf.className = "buffer";
+    buf.dataset.course = info.course;
+    buf.tabIndex = -1;
+    buf.setAttribute("role", "status");
+    const kicker = el("p", "buffer__kicker", info.kicker);
+    const center = el("div", "buffer__center");
+    const text = el("p", "buffer__text", info.text);
+    const track = el("div", "buffer__track");
+    track.setAttribute("aria-hidden", "true");
+    track.appendChild(el("span", "buffer__bar"));
+    center.append(text, track);
+    const hint = el("p", "buffer__hint", "Click anywhere to skip · Esc to close");
+    buf.append(kicker, center, hint);
+    lightbox.appendChild(buf);
+    bufferEl = buf;
+
+    showDialog();
+    lightbox.scrollTop = 0;
+    pushModalState({ modal: true, gallery: id, buffer: true }, "#" + id);
+    buf.focus({ preventScroll: true });
+    bufferTimer = setTimeout(() => finishBuffer(false), BUFFER_MS);
+  }
+
+  function finishBuffer(skipped) {
+    if (!bufferActive()) return;
+    const id = bufferId;
+    clearBufferTimers();
+    bufferId = null;
+    const buf = bufferEl;
+    openGallery(id, true);
+    if (history.state && history.state.modal) {
+      history.replaceState({ modal: true, gallery: id }, "", "#" + id);
+    }
+    if (!buf) return;
+    lightbox.appendChild(buf);
+    lightbox.classList.add("lightbox--buffer");
+    if (skipped) buf.classList.add("buffer--skip");
+    requestAnimationFrame(() => {
+      buf.classList.add("is-leaving");
     });
-  });
+    bufferFadeTimer = setTimeout(() => {
+      buf.remove();
+      if (bufferEl === buf) bufferEl = null;
+      lightbox.classList.remove("lightbox--buffer", "lightbox--buffer-out");
+    }, skipped ? 180 : 420);
+  }
+
+  function cancelBuffer() {
+    if (!bufferActive() && !bufferEl) return;
+    removeBuffer();
+    if (isDialogOpen()) {
+      if (typeof lightbox.close === "function") lightbox.close();
+      else lightbox.removeAttribute("open");
+    }
+  }
+
 
   document.querySelectorAll("[data-full]").forEach((el) => {
     el.addEventListener("click", (e) => {
@@ -1050,14 +1158,38 @@
   document.querySelectorAll("[data-gallery]").forEach((card) => {
     card.addEventListener("click", (e) => {
       if (e.target.closest("a")) return;
-      openGallery(card.dataset.gallery);
+      showBuffer(card.dataset.gallery);
     });
     card.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        openGallery(card.dataset.gallery);
+        showBuffer(card.dataset.gallery);
       }
     });
+  });
+
+  lightbox.addEventListener("click", (e) => {
+    if (!bufferActive()) return;
+    e.stopPropagation();
+    finishBuffer(true);
+  }, true);
+
+  document.addEventListener("keydown", (e) => {
+    if (!bufferActive()) return;
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      finishBuffer(true);
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      cancelBuffer();
+    }
+  });
+
+  lightbox.addEventListener("cancel", (e) => {
+    if (bufferActive()) {
+      e.preventDefault();
+      cancelBuffer();
+    }
   });
 
   lightbox.querySelector(".lightbox__close").addEventListener("click", closeLightbox);
@@ -1076,10 +1208,13 @@
   });
 
   window.addEventListener("popstate", (e) => {
+    if (bufferActive() || bufferEl) removeBuffer();
     if (e.state && e.state.modal && e.state.gallery && galleries[e.state.gallery]) {
       openGallery(e.state.gallery, true);
     } else if (isDialogOpen()) {
       closeLightbox(true);
+    } else if (galleries[location.hash.replace(/^#/, "")] && !(e.state && e.state.modal)) {
+      history.replaceState(null, "", location.pathname + location.search);
     }
   });
 
