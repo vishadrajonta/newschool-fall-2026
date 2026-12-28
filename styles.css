@@ -436,7 +436,8 @@ body { font-size: 16.9px; }
 }
 [data-gallery="quotemachine"] .card__cover,
 [data-course="web"] .card__media img,
-[data-course="other"] .card__media img {
+[data-course="other"] .card__media img,
+[data-gallery="nycexe"] .card__media img {
   object-fit: cover;
   object-position: top center;
 }
@@ -1606,12 +1607,47 @@ a.card__media {
 /* ===== v18 ===== */
 
 /* v18: whisper-soft course tints on the grid */
-.card[data-course="design"] { background: #ebf6ee; border-color: #c5e2cd; }
-.card[data-course="cpcj"] { background: #eaf2fc; border-color: #c3d8f2; }
-.card[data-course="web"] { background: #fdf0e4; border-color: #f0cfb0; }
-.card[data-course="design"]:hover, .card[data-course="design"]:focus-visible { border-color: #c9dccd; }
-.card[data-course="cpcj"]:hover, .card[data-course="cpcj"]:focus-visible { border-color: #c6d6e8; }
-.card[data-course="web"]:hover, .card[data-course="web"]:focus-visible { border-color: #e6cfbc; }
+/* v20: Pure white tiles at rest; course-colored hover glow + brighter course label */
+.card {
+  background: #ffffff;
+  transition: border-color 180ms ease, box-shadow 220ms ease, background-color 220ms ease;
+}
+.card .course-tag {
+  transition: color 180ms ease, text-shadow 220ms ease;
+}
+.card[data-course="design"]:hover,
+.card[data-course="design"]:focus-visible {
+  background: #f9fefb;
+  border-color: rgba(22, 163, 74, 0.55);
+  box-shadow: 0 0 0 1px rgba(22, 163, 74, 0.22), 0 0 30px rgba(34, 197, 94, 0.26), 0 8px 24px rgba(22, 163, 74, 0.12);
+}
+.card[data-course="design"]:hover .course-tag,
+.card[data-course="design"]:focus-visible .course-tag {
+  color: #15803d;
+  text-shadow: 0 0 10px rgba(34, 197, 94, 0.72), 0 0 2px rgba(22, 163, 74, 0.4);
+}
+.card[data-course="cpcj"]:hover,
+.card[data-course="cpcj"]:focus-visible {
+  background: #f8fbff;
+  border-color: rgba(37, 99, 235, 0.55);
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.22), 0 0 30px rgba(59, 130, 246, 0.26), 0 8px 24px rgba(37, 99, 235, 0.12);
+}
+.card[data-course="cpcj"]:hover .course-tag,
+.card[data-course="cpcj"]:focus-visible .course-tag {
+  color: #1d4ed8;
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.72), 0 0 2px rgba(37, 99, 235, 0.4);
+}
+.card[data-course="web"]:hover,
+.card[data-course="web"]:focus-visible {
+  background: #fffbf7;
+  border-color: rgba(234, 88, 12, 0.55);
+  box-shadow: 0 0 0 1px rgba(234, 88, 12, 0.22), 0 0 30px rgba(249, 115, 22, 0.26), 0 8px 24px rgba(234, 88, 12, 0.12);
+}
+.card[data-course="web"]:hover .course-tag,
+.card[data-course="web"]:focus-visible .course-tag {
+  color: #c2410c;
+  text-shadow: 0 0 10px rgba(249, 115, 22, 0.75), 0 0 2px rgba(234, 88, 12, 0.4);
+}
 .card[data-course] { transition: border-color 160ms ease; }
 
 /* v18: Photoshop prompts — large, centered, prompt only */
