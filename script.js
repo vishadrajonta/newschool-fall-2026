@@ -6,10 +6,10 @@
     scanner: {
       title: "Scanner Studies",
       items: [
-        { type: "image", src: "assets/scan-01-lid-on.jpg", caption: "01 · Lid on", alt: "Scan of a magenta toy car on a green scanner bed." },
-        { type: "image", src: "assets/scan-02-lid-off.jpg", caption: "02 · Lid off", alt: "Scan of a magenta toy car with the lid off, on a black scanner bed." },
-        { type: "image", src: "assets/scan-03-object-plus.jpg", caption: "03 · Object + something else", alt: "Scan of a pink car silhouette over a dark, distorted city map." },
-        { type: "image", src: "assets/scan-04-object-motion.jpg", caption: "04 · Object + motion", alt: "Scan of a magenta car stretched by motion across a black scanner bed." },
+        { type: "image", src: "assets/scan-01-lid-on.jpg", caption: "01 · Lid on", prompt: "Lid on", alt: "Scan of a magenta toy car on a green scanner bed." },
+        { type: "image", src: "assets/scan-02-lid-off.jpg", caption: "02 · Lid off", prompt: "Lid off", alt: "Scan of a magenta toy car with the lid off, on a black scanner bed." },
+        { type: "image", src: "assets/scan-03-object-plus.jpg", caption: "03 · Object + something else", prompt: "Object + something else", alt: "Scan of a pink car silhouette over a dark, distorted city map." },
+        { type: "image", src: "assets/scan-04-object-motion.jpg", caption: "04 · Object + motion", prompt: "Object + motion", alt: "Scan of a magenta car stretched by motion across a black scanner bed." },
       ],
     },
     gestalt: {
@@ -1017,11 +1017,26 @@
     if (gallery.items.length === 2) stage.classList.add("gallery-grid--pair");
     gallery.items.forEach((item) => {
       const fig = document.createElement("figure");
-      fig.className = "gallery-item";
+      fig.className = item.prompt ? "gallery-item gallery-item--prompt" : "gallery-item";
       fig.appendChild(mediaNode(item));
-      const cap = document.createElement("figcaption");
-      cap.textContent = item.caption || "";
-      fig.appendChild(cap);
+      if (item.prompt) {
+        fig.tabIndex = 0;
+        const overlay = document.createElement("div");
+        overlay.className = "prompt-overlay";
+        overlay.appendChild(el("span", "prompt-overlay__title", item.prompt.split(" — ")[0]));
+        fig.appendChild(overlay);
+        fig.setAttribute("aria-label", item.prompt);
+        fig.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const open = fig.classList.contains("is-revealed");
+          stage.querySelectorAll(".is-revealed").forEach((n) => n.classList.remove("is-revealed"));
+          if (!open) fig.classList.add("is-revealed");
+        });
+      } else {
+        const cap = document.createElement("figcaption");
+        cap.textContent = item.caption || "";
+        fig.appendChild(cap);
+      }
       stage.appendChild(fig);
     });
     stage.scrollTop = 0;
@@ -1055,7 +1070,7 @@
     "cpcj-opinion": { course: "cpcj", kicker: "GPUB 5001 · CPCJ — If you ain’t Cheating, you ain’t Trying", text: "An opinion piece for Critical Journalism examining Manchester City’s Premier League spending charges" },
     "cpcj-var": { course: "cpcj", kicker: "GPUB 5001 · CPCJ — Is VAR ... Perfect?", text: "A reported feature for Critical Journalism evaluating seven seasons of Video Assistant Referee in the Premier League" },
   };
-  const BUFFER_MS = 1800;
+  const BUFFER_MS = 1400;
   let bufferTimer = null;
   let bufferFadeTimer = null;
   let bufferId = null;
