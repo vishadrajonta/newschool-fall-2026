@@ -49,6 +49,14 @@
         { type: "image", src: "assets/nyra-type.jpg", caption: "Original / reset", alt: "Side-by-side overview of NYRA Version 1 (one typeface) and Version 2 (three typefaces) with type notes." },
       ],
     },
+    morphy: {
+      title: "Morphy v2",
+      items: [],
+    },
+    nycexe: {
+      title: "NYC.exe",
+      items: [],
+    },
     quotemachine: {
       title: "quote un-quote",
       links: [
@@ -140,7 +148,7 @@
 
   function openLightbox(el, fromHistory) {
     lightbox.classList.remove("lightbox--gallery");
-    lightbox.classList.remove("lightbox--type", "lightbox--sports");
+    lightbox.classList.remove("lightbox--type", "lightbox--sports", "lightbox--ss", "lightbox--project");
     bar.hidden = true;
     if (linksEl) linksEl.innerHTML = "";
     caption.hidden = false;
@@ -198,8 +206,8 @@
   }
 
   function buildNewsReader() {
-    const root = el("article", "nyra-site nyra-site--v2");
-    root.dataset.version = "2";
+    const root = el("article", "nyra-site nyra-site--orig");
+    root.dataset.version = "0";
 
     const barEl = el("header", "nyra-site__bar");
     const back = el("button", "nyra-site__back", "← Fall 2026");
@@ -209,41 +217,37 @@
     const sw = el("div", "nyra-site__switch");
     sw.setAttribute("role", "group");
     sw.setAttribute("aria-label", "Typographic version");
+    const b0 = el("button", "is-active", "Original");
     const b1 = el("button", "", "Version 1");
-    const b2 = el("button", "is-active", "Version 2");
-    b1.type = "button";
-    b2.type = "button";
+    const b2 = el("button", "", "Version 2");
+    [b0, b1, b2].forEach((b) => { b.type = "button"; });
+    b0.setAttribute("aria-pressed", "true");
     b1.setAttribute("aria-pressed", "false");
-    b2.setAttribute("aria-pressed", "true");
+    b2.setAttribute("aria-pressed", "false");
     function setVersion(v) {
       root.dataset.version = v;
+      root.classList.toggle("nyra-site--orig", v === "0");
       root.classList.toggle("nyra-site--v1", v === "1");
       root.classList.toggle("nyra-site--v2", v === "2");
-      b1.classList.toggle("is-active", v === "1");
-      b2.classList.toggle("is-active", v === "2");
-      b1.setAttribute("aria-pressed", v === "1" ? "true" : "false");
-      b2.setAttribute("aria-pressed", v === "2" ? "true" : "false");
-      const c = NYRA_COLOPHON["v" + v];
-      colTitle.textContent = c.title;
-      colSpecs.textContent = c.specs;
-      colWhy.textContent = c.why;
+      [[b0, "0"], [b1, "1"], [b2, "2"]].forEach(([b, key]) => {
+        b.classList.toggle("is-active", v === key);
+        b.setAttribute("aria-pressed", v === key ? "true" : "false");
+      });
+      if (v !== "0") {
+        const c = NYRA_COLOPHON["v" + v];
+        colTitle.textContent = c.title;
+        colSpecs.textContent = c.specs;
+        colWhy.textContent = c.why;
+      }
+      const scroller = root.closest(".lightbox");
+      if (scroller) scroller.scrollTop = 0;
     }
+    b0.addEventListener("click", () => setVersion("0"));
     b1.addEventListener("click", () => setVersion("1"));
     b2.addEventListener("click", () => setVersion("2"));
-    sw.append(b1, b2);
+    sw.append(b0, b1, b2);
     barEl.append(back, mast, sw);
     root.appendChild(barEl);
-
-    const note = el("aside", "nyra-note");
-    const noteP = el("p", "nyra-note__text");
-    noteP.appendChild(document.createTextNode("Typography exercise for GPUB 5002, Design and the Future of Publishing: one web article reset twice — Version 1 in a single typeface, Version 2 in three. The text is “Strange Bedfellows,” the editors’ note in New York Review of Architecture Issue #50, on Rem Koolhaas’s Delirious New York and Madelon Vriesendorp’s cover illustration. "));
-    const src = el("a", "nyra-note__link", "Read the original on nyra.nyc ↗");
-    src.href = "https://nyra.nyc/articles/strange-bedfellows";
-    src.target = "_blank";
-    src.rel = "noopener";
-    noteP.appendChild(src);
-    note.appendChild(noteP);
-    root.appendChild(note);
 
     const page = el("div", "nyra-page");
 
@@ -313,7 +317,8 @@
     const colWhy = el("p", "nyra-colophon__why");
     foot.append(colTitle, colSpecs, colWhy);
     page.appendChild(foot);
-    setVersion("2");
+    root.appendChild(buildNyraOriginal());
+    setVersion("0");
 
     root.appendChild(page);
     return root;
@@ -685,6 +690,197 @@
     return root;
   }
 
+
+  const NYRA_ORIGINAL_PARAS = [
+    "<em>Iconic</em>. Slick with smarm and courtly clich\u00e9, it\u2019s a word we at <em>New York Review of Architecture</em> programmatically pooh-pooh. But Madelon Vriesendorp\u2019s jacket for the original 1978 edition of Rem Koolhaas\u2019s <em>Delirious New York</em> forces our hand. In this pomo cult image, a peeping 30 Rock catches the Empire State and Chrysler Buildings in flagrante delicto, the delineator\u2019s lubricious late surrealism elucidating the Dutchman\u2019s \u201cRetroactive Manifesto\u201d for the city formerly known as New Amsterdam. Vriesendorp obligingly revisits the primal scene on our present cover, which finds <em>NYRA</em>\u2019s mascot m\u00e9nageing with Van Alen\u2019s tower and the Statue of Liberty under a preparatory study for <em>Broadway Boogie Woogie</em> (1943), Piet\u2019s primaries translated into startling black and white. Lady Liberty forgoes the pillow talk for some meta reading material, tipping the vignette into <em>mise en abyme</em>.",
+    "<em>Delirious</em> substituted a program for what New York should be with a description of what it already was: a \u201cculture of congestion\u201d in thrall to the stacked densities and infrastructural collisions maligned by the eggheads as failures of planning. On paper, its laissez-faire postmodernism is a strange inheritance for <em>NYRA</em>, which as of this writing\u2014and against odds that would make Polymarket\u2019s bookmakers blush\u2014celebrates its fiftieth issue. Much of what is published in our pages, including those to follow, reflects an aspiration toward the collective provisions of democratic socialism and a sympathy, belated as it is, with modernism\u2019s utopian imagination. Where Koolhaas suspended a rhetoric of improvement for one of attention, <em>NYRA</em> asks\u2014attentively, even anxiously\u2014what improvement might still mean today.",
+    "Sometimes, it might mean building nothing at all. In #50, <a href=\"https://nyra.nyc/people/paul-goldberger\" target=\"_blank\" rel=\"noopener\">Paul Goldberger</a> and <a href=\"https://nyra.nyc/people/mark-krotov\" target=\"_blank\" rel=\"noopener\">Mark Krotov</a> <a href=\"https://nyra.nyc/articles/normcores\" target=\"_blank\" rel=\"noopener\">debate</a> the ambivalent achievement] of Foster + Partners\u2019 $3 billion monument to Jamie Dimon at 270 Park Avenue. JPMorgan Chase\u2019s harlequin corporate headquarters is the city\u2019s buzziest new building in a decade. It also replaces a recently renovated (!) midcentury high-rise by Skidmore, Owings &amp; Merrill that once stood on the site, a loss that indexes the environmental and cultural costs embedded in the cycle of demolition and rebuilding that passes, with ever-diminishing persuasiveness, for progress.",
+    "Careful readers will recognize this line of argument from the criticism of <a href=\"https://nyra.nyc/people/thomas-de-monchaux\" target=\"_blank\" rel=\"noopener\">Thomas de Monchaux</a>, for whom the vast expenditures of energy embodied in any new construction\u2014irrespective of its ballyhooed efficiencies or biophilic d\u00e9cor (<em>vide</em> <a href=\"https://nyra.nyc/people/ann-manov\" target=\"_blank\" rel=\"noopener\">Ann Manov</a>\u2019s <a href=\"https://nyra.nyc/articles/doom-spiral\" target=\"_blank\" rel=\"noopener\">WRECKING BALL</a> in this issue)\u2014amount to a catastrophic indictment of the building art. <a href=\"https://nyra.nyc/articles/debris-of-separation\" target=\"_blank\" rel=\"noopener\">Reviewing</a> two recent projects by Adjaye Associates, whose founder stepped out of the public eye following sexual assault allegations made against him in 2023, de Monchaux maintains that architecture cannot be extricated from the circumstances of its making; its professed improvements must be weighed against its procedural cruelties\u2014to \u201cplaces, to planets, to people.\u201d",
+    "Preservation, if it is to preserve anything besides antiquarian fauxtopias for the elite, must extend beyond physical buildings to the systems that make a place livable. In her <a href=\"https://nyra.nyc/articles/ditmas-be-the-place\" target=\"_blank\" rel=\"noopener\">essay</a> on Ditmas Park and its environs], <a href=\"https://nyra.nyc/people/randle-browning\" target=\"_blank\" rel=\"noopener\">Randle Browning</a> dilates from a sagging Victorian on Ocean Avenue to the histories of exclusion and erasure that shaped this sylvan pocket of South Brooklyn, where affordability is unevenly distributed beneath the canopy of conservation. And in a warm and wonky <a href=\"https://nyra.nyc/articles/lama-mia\" target=\"_blank\" rel=\"noopener\">CONVERSATION</a>, urban planner <a href=\"https://nyra.nyc/people/jonathan-tarleton\" target=\"_blank\" rel=\"noopener\">Jonathan Tarleton</a> and policy analyst <a href=\"https://nyra.nyc/people/oksana-mironova\" target=\"_blank\" rel=\"noopener\">Oksana Mironova</a> untangle the city\u2019s fragile safety net of social housing, from Mitchell-Lama co-ops to rent stabilization to public ownership. Tarleton and Mironova converge on a shared vision of homes as public goods rather than speculative assets, and on a cautious hope stirred by Mamdani\u2019s young mayoralty.",
+    "You may have noticed that <em>NYRA</em> #50 brought company. To supplement our fiftieth edition, we invited writers, architects, and artists to collaborate on a wayward guide to New York, one that trades Chrysler\u2019s spire and Dimon\u2019s demesne for diamonds in the rough that make daily life in our difficult, at times deleterious New York nonetheless worth living. These excursions take the place of SHORTCUTS and ADDRESS A BUILDING in this issue; we invite you enjoy them under separate cover.<span class=\"nyra-orig__dot\" aria-hidden=\"true\"> \u2b24</span>",
+  ];
+
+  function buildNyraOriginal() {
+    const orig = el("div", "nyra-orig");
+
+    const head = el("div", "nyra-orig__header");
+    const hin = el("div", "nyra-orig__container nyra-orig__header-in");
+    const left = el("nav", "nyra-orig__nav nyra-orig__nav--left");
+    left.setAttribute("aria-label", "NYRA sections");
+    left.appendChild(el("span", "nyra-orig__burger", "\u2630"));
+    ["Articles", "Issues", "Events", "Shortcuts"].forEach((t) => left.appendChild(el("span", "", t)));
+    const mast = el("p", "nyra-orig__mast");
+    mast.innerHTML = "New York Review<br>Of Architecture";
+    const right = el("nav", "nyra-orig__nav nyra-orig__nav--right");
+    ["About", "Shop"].forEach((t) => right.appendChild(el("span", "", t)));
+    right.appendChild(el("span", "nyra-orig__subscribe-hl", "Subscribe"));
+    right.appendChild(el("span", "", "Account"));
+    hin.append(left, mast, right);
+    head.appendChild(hin);
+    orig.appendChild(head);
+
+    const hero = el("div", "nyra-orig__container nyra-orig__hero");
+    hero.appendChild(el("h1", "nyra-orig__hed", "Strange Bedfellows"));
+    const fig = el("figure", "nyra-orig__figure");
+    const img = document.createElement("img");
+    img.src = "assets/nyra-original-illustration.png?v=18";
+    img.width = 1500;
+    img.height = 1189;
+    img.alt = "Madelon Vriesendorp drawing: the Statue of Liberty reading NYRA in bed beside the Chrysler Building.";
+    fig.appendChild(img);
+    fig.appendChild(el("figcaption", "nyra-orig__cap", "Madelon Vriesendorp"));
+    hero.appendChild(fig);
+    orig.appendChild(hero);
+
+    orig.appendChild(el("div", "nyra-orig__band"));
+
+    const bodyWrap = el("div", "nyra-orig__container nyra-orig__grid");
+    const side = el("aside", "nyra-orig__side");
+    side.appendChild(el("div", "nyra-orig__date", "Apr 30, 2026"));
+    side.appendChild(el("div", "nyra-orig__issue", "#50"));
+    side.appendChild(el("span", "nyra-orig__subscribe", "Subscribe"));
+    side.appendChild(el("div", "nyra-orig__readmore", "Read more"));
+    side.appendChild(el("div", "nyra-orig__related", "Related articles"));
+    bodyWrap.appendChild(side);
+
+    const body = el("div", "nyra-orig__body");
+    NYRA_ORIGINAL_PARAS.forEach((html) => {
+      const p = document.createElement("p");
+      p.innerHTML = html;
+      body.appendChild(p);
+    });
+    bodyWrap.appendChild(body);
+
+    const share = el("aside", "nyra-orig__share");
+    share.appendChild(el("div", "nyra-orig__share-label", "Share"));
+    ["Copy link", "Email", "Twitter", "Bluesky", "Threads"].forEach((t) => share.appendChild(el("div", "", t)));
+    bodyWrap.appendChild(share);
+    orig.appendChild(bodyWrap);
+
+    orig.appendChild(el("div", "nyra-orig__band nyra-orig__band--end"));
+
+    const foot = el("p", "nyra-orig__foot");
+    const a = el("a", "", "Open on nyra.nyc \u2197");
+    a.href = "https://nyra.nyc/articles/strange-bedfellows";
+    a.target = "_blank";
+    a.rel = "noopener";
+    foot.appendChild(a);
+    orig.appendChild(foot);
+    return orig;
+  }
+
+  function buildScreensaverView() {
+    const gallery = galleries.screensaver;
+    const root = el("div", "ss-view");
+    const back = el("button", "ss-back", "\u2190 Fall 2026");
+    back.type = "button";
+    back.addEventListener("click", leaveNews);
+    root.appendChild(back);
+    const hero = el("section", "ss-hero");
+    const video = document.createElement("video");
+    video.src = "assets/screensaver-loop.mp4";
+    video.poster = "assets/screensaver-poster.jpg";
+    video.autoplay = true;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.setAttribute("aria-label", "Archive Screensaver loop.");
+    hero.appendChild(video);
+    const cue = el("button", "ss-cue");
+    cue.type = "button";
+    cue.append(el("span", "", "Scroll for slides"), el("span", "ss-cue__arrow", "\u2193"));
+    hero.appendChild(cue);
+    root.appendChild(hero);
+
+    const slides = el("div", "ss-slides");
+    gallery.items.filter((it) => it.type !== "video").forEach((item) => {
+      const fig = el("figure", "ss-slide");
+      const img = document.createElement("img");
+      img.src = item.src;
+      img.alt = item.alt || item.caption || "";
+      img.loading = "lazy";
+      fig.appendChild(img);
+      fig.appendChild(el("figcaption", "", item.caption || ""));
+      slides.appendChild(fig);
+    });
+    root.appendChild(slides);
+    cue.addEventListener("click", () => slides.scrollIntoView({ behavior: "smooth", block: "start" }));
+    return root;
+  }
+
+  const SITE_PROJECTS = {
+    quotemachine: {
+      href: "https://vishadrajonta.github.io/quotemachine/",
+      preview: "assets/quote-site-preview.jpg?v=18",
+      alt: "quote un-quote live site: title, how-to-use notes, and the video and caption controls.",
+      links: [{ label: "Code", href: "https://github.com/vishadrajonta/quotemachine" }],
+      slidesFromGallery: true,
+    },
+    morphy: {
+      href: "https://vishadrajonta.github.io/morphy-v2/",
+      preview: "assets/morphy-cover.jpg",
+      alt: "Morphy v2: a chess openings chat answering Sicilian Defense with a move card.",
+      links: [
+        { label: "Code", href: "https://github.com/vishadrajonta/morphy-v2" },
+        { label: "First version", href: "https://vishadrajonta.github.io/morphy/" },
+      ],
+    },
+    nycexe: {
+      href: "https://vishadrajonta.github.io/nyclip/",
+      preview: "assets/nyc-exe.jpg",
+      alt: "NYC.exe: an early-2000s style games page with a skyline and subway-line navigation.",
+      links: [{ label: "Code", href: "https://github.com/vishadrajonta/nyclip" }],
+    },
+  };
+
+  function buildSiteProject(id) {
+    const data = SITE_PROJECTS[id];
+    const root = el("div", "site-project site-project--" + id);
+
+    const tile = el("a", "goto-tile");
+    tile.href = data.href;
+    tile.target = "_blank";
+    tile.rel = "noopener";
+    tile.setAttribute("aria-label", "Go to site: " + galleries[id].title);
+    const prev = el("span", "goto-tile__preview");
+    const img = document.createElement("img");
+    img.src = data.preview;
+    img.alt = data.alt;
+    prev.appendChild(img);
+    const cta = el("span", "goto-tile__cta");
+    cta.append(el("span", "goto-tile__label", "Go to site"), el("span", "goto-tile__arrow", "\u2197"));
+    tile.append(prev, cta);
+    root.appendChild(tile);
+
+    if (data.links && data.links.length) {
+      const links = el("p", "site-project__links");
+      data.links.forEach((l) => {
+        const a = el("a", "", l.label);
+        a.href = l.href;
+        a.target = "_blank";
+        a.rel = "noopener";
+        links.appendChild(a);
+      });
+      root.appendChild(links);
+    }
+
+    if (data.slidesFromGallery) {
+      const slides = el("div", "ss-slides site-project__slides");
+      galleries[id].items.forEach((item) => {
+        const fig = el("figure", "ss-slide");
+        const im = document.createElement("img");
+        im.src = item.src;
+        im.alt = item.alt || item.caption || "";
+        im.loading = "lazy";
+        fig.appendChild(im);
+        fig.appendChild(el("figcaption", "", item.caption || ""));
+        slides.appendChild(fig);
+      });
+      root.appendChild(slides);
+    }
+    return root;
+  }
+
   function openGallery(id, fromHistory) {
     const gallery = galleries[id];
     if (!gallery) return;
@@ -707,7 +903,7 @@
     }
     lightbox.setAttribute("aria-label", gallery.title);
     stage.innerHTML = "";
-    lightbox.classList.remove("lightbox--type", "lightbox--sports");
+    lightbox.classList.remove("lightbox--type", "lightbox--sports", "lightbox--ss", "lightbox--project");
     if (id === "nyra") {
       lightbox.classList.add("lightbox--type");
       bar.hidden = true;
@@ -724,6 +920,29 @@
       bar.hidden = true;
       stage.className = "lightbox__stage nyra-stage";
       stage.appendChild(buildSportsReader(id));
+      stage.scrollTop = 0;
+      showDialog();
+      lightbox.scrollTop = 0;
+      if (!fromHistory) pushModalState({ modal: true, gallery: id }, "#" + id);
+      return;
+    }
+    if (id === "screensaver") {
+      lightbox.classList.add("lightbox--type", "lightbox--ss");
+      bar.hidden = true;
+      stage.className = "lightbox__stage nyra-stage";
+      stage.appendChild(buildScreensaverView());
+      stage.scrollTop = 0;
+      showDialog();
+      lightbox.scrollTop = 0;
+      if (!fromHistory) pushModalState({ modal: true, gallery: id }, "#" + id);
+      return;
+    }
+    if (id === "quotemachine" || id === "morphy" || id === "nycexe") {
+      lightbox.classList.add("lightbox--project");
+      countEl.textContent = "";
+      if (linksEl) linksEl.innerHTML = "";
+      stage.className = "lightbox__stage site-project-stage";
+      stage.appendChild(buildSiteProject(id));
       stage.scrollTop = 0;
       showDialog();
       lightbox.scrollTop = 0;
@@ -754,15 +973,7 @@
         if (item.prompt) {
           const overlay = document.createElement("div");
           overlay.className = "prompt-overlay";
-          const parts = item.prompt.split(" — ");
-          const num = (item.caption || "").split(" · ")[0] || "";
-          if (num) {
-            overlay.appendChild(el("span", "prompt-overlay__kicker", "Prompt " + num));
-          }
-          overlay.appendChild(el("span", "prompt-overlay__title", parts[0]));
-          if (parts[1]) {
-            overlay.appendChild(el("span", "prompt-overlay__sub", parts[1]));
-          }
+          overlay.appendChild(el("span", "prompt-overlay__title", item.prompt.split(" — ")[0]));
           fig.appendChild(overlay);
           fig.setAttribute("aria-label", (item.caption || "") + ". " + item.prompt);
         }
