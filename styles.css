@@ -1136,7 +1136,7 @@ a.card__media {
   align-items: center;
 }
 .gallery-intro img {
-  width: min(100%, 920px);
+  width: min(76vw, 1280px);
   height: auto;
   display: block;
   background: #fff;
@@ -1606,9 +1606,9 @@ a.card__media {
 /* ===== v18 ===== */
 
 /* v18: whisper-soft course tints on the grid */
-.card[data-course="design"] { background: #f5faf6; border-color: #ddeae0; }
-.card[data-course="cpcj"] { background: #f4f8fc; border-color: #dce6f2; }
-.card[data-course="web"] { background: #fdf7f2; border-color: #f2e2d4; }
+.card[data-course="design"] { background: #ebf6ee; border-color: #c5e2cd; }
+.card[data-course="cpcj"] { background: #eaf2fc; border-color: #c3d8f2; }
+.card[data-course="web"] { background: #fdf0e4; border-color: #f0cfb0; }
 .card[data-course="design"]:hover, .card[data-course="design"]:focus-visible { border-color: #c9dccd; }
 .card[data-course="cpcj"]:hover, .card[data-course="cpcj"]:focus-visible { border-color: #c6d6e8; }
 .card[data-course="web"]:hover, .card[data-course="web"]:focus-visible { border-color: #e6cfbc; }
@@ -1617,7 +1617,7 @@ a.card__media {
 /* v18: Photoshop prompts — large, centered, prompt only */
 .prompt-overlay {
   inset: 0;
-  bottom: 34px;
+  bottom: 0;
   justify-content: center;
   align-items: center;
   text-align: center;
@@ -2011,4 +2011,22 @@ a.card__media {
   .site-project--quotemachine .goto-tile__preview { height: auto; aspect-ratio: 2880 / 1800; }
   .site-project--quotemachine .goto-tile__preview img { object-fit: contain; }
   .ss-cue { letter-spacing: 0.08em; padding: 8px 14px; }
+}
+
+/* v19: source slide larger; NYC preview hugs the screenshot on mobile */
+@media (max-width: 760px) {
+  .gallery-intro img { width: 92%; }
+  .site-project--nycexe .goto-tile__preview { height: auto; aspect-ratio: 1200 / 750; }
+  .site-project--nycexe .goto-tile__preview img { object-fit: contain; object-position: center top; }
+}
+
+/* v19: cropped source artwork shown large, limited by viewport height */
+.gallery-intro img {
+  width: min(74vw, 1100px);
+  height: auto;
+  max-width: min(74vw, 1100px);
+  max-height: none;
+}
+@media (max-width: 760px) {
+  .gallery-intro img { width: 92vw; max-width: 92vw; max-height: none; }
 }

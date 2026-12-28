@@ -64,8 +64,18 @@
         { label: "Code", href: "https://github.com/vishadrajonta/quotemachine" },
       ],
       items: [
-        { type: "image", src: "assets/quote-slide-title.jpg", caption: "Title slide", alt: "quote un-quote title slide." },
-        { type: "image", src: "assets/quote-slide-process.jpg", caption: "Process slide", alt: "quote un-quote process slide." },
+        { type: "image", src: "assets/quote-figma-01-intro.jpg?v=19", caption: "01 · Intro", alt: "quote un-quote intro slide." },
+        { type: "image", src: "assets/quote-figma-02-link.jpg?v=19", caption: "02 · Try it", alt: "quote un-quote slide with the site and GitHub links." },
+        { type: "image", src: "assets/quote-figma-03-how-it-works.jpg?v=19", caption: "03 · How it works", alt: "quote un-quote slide: how it works." },
+        { type: "image", src: "assets/quote-figma-04-changes.jpg?v=19", caption: "04 · Changes since last week", alt: "quote un-quote slide: changes since last week." },
+        { type: "image", src: "assets/quote-figma-05-notes-1.jpg?v=19", caption: "05 · Notes", alt: "quote un-quote notes slide: what it is." },
+        { type: "image", src: "assets/quote-figma-06-notes-2.jpg?v=19", caption: "06 · Notes", alt: "quote un-quote notes slide: who it is for and the look." },
+        { type: "image", src: "assets/quote-figma-07-notes-3.jpg?v=19", caption: "07 · Notes", alt: "quote un-quote notes slide: rules that hold it together." },
+        { type: "image", src: "assets/quote-figma-08-concepts.jpg?v=19", caption: "08 · Concepts", alt: "quote un-quote concepts slide." },
+        { type: "image", src: "assets/quote-figma-09-future.jpg?v=19", caption: "09 · Future additions", alt: "quote un-quote future additions slide." },
+        { type: "image", src: "assets/quote-figma-10-theo-von.jpg?v=19", caption: "10 · Theo Von", alt: "quote un-quote examples from a Theo Von video." },
+        { type: "image", src: "assets/quote-figma-11-zohran.jpg?v=19", caption: "11 · Zohran Mamdani", alt: "quote un-quote examples from a Zohran Mamdani video." },
+        { type: "image", src: "assets/quote-figma-12-mike-tyson.jpg?v=19", caption: "12 · Mike Tyson", alt: "quote un-quote examples from a Mike Tyson video." },
       ],
     },
   };
@@ -723,7 +733,7 @@
     hero.appendChild(el("h1", "nyra-orig__hed", "Strange Bedfellows"));
     const fig = el("figure", "nyra-orig__figure");
     const img = document.createElement("img");
-    img.src = "assets/nyra-original-illustration.png?v=18";
+    img.src = "assets/nyra-original-illustration.png?v=19";
     img.width = 1500;
     img.height = 1189;
     img.alt = "Madelon Vriesendorp drawing: the Statue of Liberty reading NYRA in bed beside the Chrysler Building.";
@@ -811,7 +821,7 @@
   const SITE_PROJECTS = {
     quotemachine: {
       href: "https://vishadrajonta.github.io/quotemachine/",
-      preview: "assets/quote-site-preview.jpg?v=18",
+      preview: "assets/quote-site-preview.jpg?v=19",
       alt: "quote un-quote live site: title, how-to-use notes, and the video and caption controls.",
       links: [{ label: "Code", href: "https://github.com/vishadrajonta/quotemachine" }],
       slidesFromGallery: true,
@@ -954,10 +964,10 @@
       const intro = document.createElement("figure");
       intro.className = "gallery-intro";
       const introImg = document.createElement("img");
-      introImg.src = "assets/gestalt-intro.jpg";
-      introImg.width = 3840;
-      introImg.height = 2160;
-      introImg.alt = "Source file slide: the original yellow skull sticker sheet, with the link https://www.cosmos.so/e/648110665.";
+      introImg.src = "assets/gestalt-intro.jpg?v=19";
+      introImg.width = 1301;
+      introImg.height = 1593;
+      introImg.alt = "Source file slide: the original yellow skull sticker sheet.";
       intro.appendChild(introImg);
       const introCap = document.createElement("figcaption");
       introCap.textContent = "Source file";
@@ -977,9 +987,6 @@
           fig.appendChild(overlay);
           fig.setAttribute("aria-label", (item.caption || "") + ". " + item.prompt);
         }
-        const cap = document.createElement("figcaption");
-        cap.textContent = item.caption || "";
-        fig.appendChild(cap);
         fig.addEventListener("click", (e) => {
           e.stopPropagation();
           const open = fig.classList.contains("is-revealed");
